@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keysight Technologies Programming Contest (AtCoder Beginner Contest 454) 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-left-reader">
+  <style>.task-panel{display:none}.task-panel.active{display:block}</style>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script>
+    (() => {
+    const bindTranslateReader = () => {
+      const tabs = Array.from(document.querySelectorAll('[data-task]'));
+      const panels = Array.from(document.querySelectorAll('[data-task-panel]'));
+      const current = document.querySelector('[data-current-task]');
+      function showTask(label) {
+        tabs.forEach(tab => {
+          const isActive = tab.dataset.task === label;
+          tab.classList.toggle('active', isActive);
+          tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        panels.forEach(panel => panel.classList.toggle('active', panel.dataset.taskPanel === label));
+        if (current) current.textContent = label;
+        if (window.MathJax?.typesetPromise) {
+          window.MathJax.typesetPromise();
+        }
+      }
+      tabs.forEach(tab => tab.addEventListener('click', () => showTask(tab.dataset.task)));
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindTranslateReader);
+    } else {
+      bindTranslateReader();
+    }
+    })();
+  </script>
+</head>
+<body>
+  <main class="reader-shell">
+    <header class="reader-head">
+      <div>
+        <a class="back-link" href="/abc/translate/">最新翻译</a>
+        <p class="reader-kicker">ABC 454 题面翻译</p>
+        <h1>Keysight Technologies Programming Contest (AtCoder Beginner Contest 454)</h1>
+      </div>
+      <div class="current-pill">当前题目 <strong data-current-task>A</strong></div>
+    </header>
+    <div class="reader-grid">
+      <aside class="task-rail">
+        <nav aria-label="题目切换"><button class="task-switch active" type="button" data-task="A" aria-controls="task-panel-A" aria-selected="true"><span class="switch-letter">A</span><span class="switch-title">A - 闭区间</span></button>
+<button class="task-switch " type="button" data-task="B" aria-controls="task-panel-B" aria-selected="false"><span class="switch-letter">B</span><span class="switch-title">B - 映射</span></button>
+<button class="task-switch " type="button" data-task="C" aria-controls="task-panel-C" aria-selected="false"><span class="switch-letter">C</span><span class="switch-title">C - 稻草百万富翁</span></button>
+<button class="task-switch " type="button" data-task="D" aria-controls="task-panel-D" aria-selected="false"><span class="switch-letter">D</span><span class="switch-title">D - (xx)</span></button>
+<button class="task-switch " type="button" data-task="E" aria-controls="task-panel-E" aria-selected="false"><span class="switch-letter">E</span><span class="switch-title">E - LRUD Moving</span></button>
+<button class="task-switch " type="button" data-task="F" aria-controls="task-panel-F" aria-selected="false"><span class="switch-letter">F</span><span class="switch-title">F - 使其成为回文 2</span></button>
+<button class="task-switch " type="button" data-task="G" aria-controls="task-panel-G" aria-selected="false"><span class="switch-letter">G</span><span class="switch-title">G - 子树中的众数</span></button></nav>
+      </aside>
+      <article class="reader-card">
+        <section class="task-panel active" id="task-panel-A" data-task-panel="A"><h1>A - 闭区间</h1>
+<p>英文标题：<code>A - Closed interval</code></p>
+<p>分值：<code>100</code></p>
+<h2>问题陈述</h2>
+<p>给定整数 $L$ 和 $R$。</p>
+<p>求 $L$ 和 $R$ 之间有多少个整数（包含 $L$ 和 $R$）。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \le L \le R \le 100$</li>
+<li>所有输入值均为整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按如下格式给出：</p>
+<pre><code>
+L R
+</code></pre>
+<h2>输出</h2>
+<p>输出答案。</p>
+<h2>样例 1</h2>
+<h3>输入</h3>
+<pre><code>
+3 5
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+3
+</code></pre>
+<p>$3$ 和 $5$ 之间的整数（含）为 $3, 4, 5$，共 $3$ 个。</p>
+<h2>样例 2</h2>
+<h3>输入</h3>
+<pre><code>
+1 7
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+7
+</code></pre>
+<h2>样例 3</h2>
+<h3>输入</h3>
+<pre><code>
+14 79
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+66
+</code></pre></section>
+<section class="task-panel " id="task-panel-B" data-task-panel="B"><h1>B - 映射</h1>
+<p>英文标题：<code>B - Mapping</code></p>
+<p>分值：<code>200</code></p>
+<h2>问题陈述</h2>
+<p>有 $N$ 个人，编号为 $1$ 到 $N$。</p>
+<p>有 $M$ 种衣服，编号为 $1$ 到 $M$。第 $i$ 个人穿着类型为 $F_i$ 的衣服。</p>
+<p>请分别用 $Yes$ 或 $No$ 回答下列两个问题：</p>
+<ul>
+<li>问题 1：这 $N$ 个人穿的衣服类型是否两两不同？</li>
+<li>问题 2：对于 $1$ 到 $M$ 的每一种衣服类型，是否都至少有一个人穿着？</li>
+</ul>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \le N \le 100$</li>
+<li>$1 \le M \le 100$</li>
+<li>$1 \le F_i \le M$</li>
+<li>所有输入值均为整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按如下格式给出：</p>
+<pre><code>
+N M
+F_1 F_2 ... F_N
+</code></pre>
+<h2>输出</h2>
+<p>输出两行。</p>
+<ul>
+<li>若问题 $i$ 的答案为是，则第 $i$ 行输出 $Yes$</li>
+<li>否则第 $i$ 行输出 $No$</li>
+</ul>
+<h2>样例 1</h2>
+<h3>输入</h3>
+<pre><code>
+3 4
+1 2 4
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+Yes
+No
+</code></pre>
+<p>每个人穿的衣服类型都不同，所以问题 1 的答案为 $Yes$。</p>
+<p>没有人穿类型 $3$ 的衣服，所以问题 2 的答案为 $No$。</p>
+<h2>样例 2</h2>
+<h3>输入</h3>
+<pre><code>
+4 2
+1 2 1 2
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+No
+Yes
+</code></pre>
+<h2>样例 3</h2>
+<h3>输入</h3>
+<pre><code>
+4 4
+1 3 2 1
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+No
+No
+</code></pre>
+<h2>样例 4</h2>
+<h3>输入</h3>
+<pre><code>
+5 5
+1 3 4 2 5
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+Yes
+Yes
+</code></pre></section>
+<section class="task-panel " id="task-panel-C" data-task-panel="C"><h1>C - 稻草百万富翁</h1>
+<p>英文标题：<code>C - Straw Millionaire</code></p>
+<p>分值：<code>300</code></p>
+<h2>问题陈述</h2>
+<p>共有 $N$ 种物品，编号为 $1$ 到 $N$。最初，高桥只有物品 $1$。</p>
+<p>他有 $M$ 个朋友。若将物品 $A_i$ 交给第 $i$ 个朋友，他会收到物品 $B_i$。</p>
+<p>求高桥最终最多能获得多少种不同的物品（包含物品 $1$）。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$2 \le N \le 3 \times 10^5$</li>
+<li>$1 \le M \le 3 \times 10^5$</li>
+<li>$1 \le A_i, B_i \le N$</li>
+<li>$A_i \ne B_i$</li>
+<li>所有输入值均为整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按如下格式给出：</p>
+<pre><code>
+N M
+A_1 B_1
+A_2 B_2
+...
+A_M B_M
+</code></pre>
+<h2>输出</h2>
+<p>输出答案。</p>
+<h2>样例 1</h2>
+<h3>输入</h3>
+<pre><code>
+5 5
+1 2
+2 3
+3 4
+2 4
+5 2
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+4
+</code></pre>
+<p>例如，可以这样得到物品 $4$：</p>
+<ul>
+<li>把物品 $1$ 交给第 $1$ 个朋友，得到物品 $2$</li>
+<li>再把物品 $2$ 交给第 $4$ 个朋友，得到物品 $4$</li>
+</ul>
+<p>因此他可以获得 $1, 2, 3, 4$ 共 $4$ 种物品。</p>
+<h2>样例 2</h2>
+<h3>输入</h3>
+<pre><code>
+3 2
+2 1
+3 2
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+1
+</code></pre>
+<p>只能获得物品 $1$。</p>
+<h2>样例 3</h2>
+<h3>输入</h3>
+<pre><code>
+7 8
+2 6
+2 5
+3 6
+1 6
+1 2
+5 6
+2 3
+3 7
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+6
+</code></pre></section>
+<section class="task-panel " id="task-panel-D" data-task-panel="D"><h1>D - (xx)</h1>
+<p>英文标题：<code>D - (xx)</code></p>
+<p>分值：<code>425</code></p>
+<h2>问题陈述</h2>
+<p>给定一个只由 <code>(</code>、<code>x</code>、<code>)</code> 组成的字符串 $A$。</p>
+<p>你可以对 $A$ 执行任意次、任意顺序的如下两种操作：</p>
+<ul>
+<li>选择 $A$ 中出现的一处子串 <code>&quot;(xx)&quot;</code>，将其替换为 <code>&quot;xx&quot;</code></li>
+<li>选择 $A$ 中出现的一处子串 <code>&quot;xx&quot;</code>，将其替换为 <code>&quot;(xx)&quot;</code></li>
+</ul>
+<p>再给定一个只由 <code>(</code>、<code>x</code>、<code>)</code> 组成的字符串 $B$。判断是否能通过上述操作将 $A$ 变成 $B$。</p>
+<p>共有 $T$ 组测试数据，请对每组数据求解。</p>
+<h3>子串的定义</h3>
+<p>字符串 $S$ 的子串是指通过从 $S$ 的开头删去若干字符、并从结尾删去若干字符后得到的字符串。</p>
+<p>例如，$ab$ 是 $abc$ 的子串，但 $ac$ 不是。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \le T \le 3 \times 10^5$</li>
+<li>$A$ 和 $B$ 都是长度在 $1$ 到 $2 \times 10^6$ 之间的字符串</li>
+<li>$A$ 和 $B$ 仅由 <code>(</code>、<code>x</code>、<code>)</code> 组成</li>
+<li>所有测试数据中，$|A| + |B|$ 的总和不超过 $2 \times 10^6$</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按如下格式给出：</p>
+<pre><code>
+T
+case_1
+case_2
+...
+case_T
+</code></pre>
+<p>其中每组测试数据的格式为：</p>
+<pre><code>
+A
+B
+</code></pre>
+<h2>输出</h2>
+<p>输出 $T$ 行。</p>
+<p>对于每组测试数据：</p>
+<ul>
+<li>若可以把 $A$ 变成 $B$，输出 $Yes$</li>
+<li>否则输出 $No$</li>
+</ul>
+<h2>样例 1</h2>
+<h3>输入</h3>
+<pre><code>
+6
+(xx)x
+x(xx)
+(x)x
+(xx)
+)x()x(
+)x()x(
+x
+(x)
+(((((xx)))))x
+x((((((((((xx))))))))))
+((xx)xx)xx
+(x((xx))x)(xx)
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+Yes
+No
+Yes
+No
+Yes
+Yes
+</code></pre>
+<p>在第一组测试数据中，可以这样操作：</p>
+<ul>
+<li>把第 $1$ 到第 $4$ 个字符 <code>&quot;(xx)&quot;</code> 替换为 <code>&quot;xx&quot;</code>，此时 $A$ 变为 <code>&quot;xxx&quot;</code></li>
+<li>再把第 $2$ 到第 $3$ 个字符 <code>&quot;xx&quot;</code> 替换为 <code>&quot;(xx)&quot;</code>，此时 $A$ 变为 <code>&quot;x(xx)&quot;</code></li>
+</ul></section>
+<section class="task-panel " id="task-panel-E" data-task-panel="E"><h1>E - LRUD Moving</h1>
+<p>英文标题：<code>E - LRUD Moving</code></p>
+<p>分值：<code>450</code></p>
+<h2>问题陈述</h2>
+<p>给定正整数 $N$、$A$、$B$，并保证 $1 \le A, B \le N$。</p>
+<p>有一个 $N \times N$ 的网格。第 $i$ 行第 $j$ 列的格子记为 $(i, j)$。起初棋子位于 $(1, 1)$。</p>
+<p>你需要恰好进行 $N^2 - 2$ 次移动，每次把棋子移动到上下左右相邻的格子之一，使得：</p>
+<ul>
+<li>最终到达 $(N, N)$</li>
+<li>恰好访问除 $(A, B)$ 之外的每一个格子</li>
+<li>不能重复访问任何格子</li>
+<li>也不能在中途再次访问 $(1, 1)$ 或 $(N, N)$</li>
+</ul>
+<p>判断是否存在这样的移动序列；若存在，输出任意一个可行解。</p>
+<p>共有 $T$ 组测试数据，请逐组求解。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \le T \le 5000$</li>
+<li>$2 \le N \le 10^3$</li>
+<li>$1 \le A, B \le N$</li>
+<li>$(A, B) \ne (1, 1)$</li>
+<li>$(A, B) \ne (N, N)$</li>
+<li>所有测试数据中，$N^2$ 之和不超过 $10^6$</li>
+<li>所有输入值均为整数</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按如下格式给出：</p>
+<pre><code>
+T
+case_1
+case_2
+...
+case_T
+</code></pre>
+<p>其中每组测试数据的格式为：</p>
+<pre><code>
+N A B
+</code></pre>
+<h2>输出</h2>
+<p>按顺序输出每组测试数据的答案。</p>
+<p>对于每组数据：</p>
+<ul>
+<li>若无解，输出 $No$</li>
+<li>若有解，按如下格式输出：</li>
+</ul>
+<pre><code>
+Yes
+S
+</code></pre>
+<p>这里 $S$ 是长度为 $N^2 - 2$ 的字符串，第 $k$ 个字符 $S_k$ 表示第 $k$ 步的移动方向：</p>
+<ul>
+<li>$L$：从 $(i, j)$ 移动到 $(i, j - 1)$</li>
+<li>$R$：从 $(i, j)$ 移动到 $(i, j + 1)$</li>
+<li>$U$：从 $(i, j)$ 移动到 $(i - 1, j)$</li>
+<li>$D$：从 $(i, j)$ 移动到 $(i + 1, j)$</li>
+</ul>
+<p>如果有多种可行方案，输出任意一种即可。</p>
+<h2>样例 1</h2>
+<h3>输入</h3>
+<pre><code>
+3
+2 1 2
+3 2 2
+4 3 2
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+Yes
+DR
+No
+Yes
+RRRDLLLDDRRURD
+</code></pre>
+<p>对于第一组数据，可以从 $(1, 1)$ 开始：</p>
+<ul>
+<li>向下移动到 $(2, 1)$</li>
+<li>再向右移动到 $(2, 2)$</li>
+</ul>
+<p>这条路径满足题意。</p></section>
+<section class="task-panel " id="task-panel-F" data-task-panel="F"><h1>F - 使其成为回文 2</h1>
+<p>英文标题：<code>F - Make it Palindrome 2</code></p>
+<p>分值：<code>525</code></p>
+<h2>问题陈述</h2>
+<p>给定正整数 $N$、正整数 $M$，以及一个长度为 $N$ 的整数序列<br>$A = (A_1, A_2, \ldots, A_N)$。</p>
+<p>保证每个 $A_i$ 都在 $0$ 到 $M - 1$ 之间。</p>
+<p>你可以对序列 <code>A</code> 执行任意次如下操作（也可以一次都不做）：</p>
+<ul>
+<li>选择一对整数 $(l, r)$，满足 $1 \le l \le r \le N$</li>
+<li>对所有 $i = l, l + 1, \ldots, r$，将 $A_i$ 替换为 $(A_i + 1) \bmod M$</li>
+</ul>
+<p>求把 $A$ 变成回文序列所需的最少操作次数。</p>
+<p>这里，若对所有 $i = 1, 2, \ldots, N$ 都有 $A_i = A_{N + 1 - i}$，则称 $A$ 为回文。</p>
+<p>共有 $T$ 组测试数据，请逐组求解。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \le T$</li>
+<li>$1 \le N \le 2 \times 10^5$</li>
+<li>$1 \le M \le 10^9$</li>
+<li>$0 \le A_i &lt; M$</li>
+<li>所有测试数据中，$N$ 的总和不超过 $2 \times 10^5$</li>
+<li>所有输入值均为整数</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按如下格式给出：</p>
+<pre><code>
+T
+case_1
+case_2
+...
+case_T
+</code></pre>
+<p>其中每组测试数据的格式为：</p>
+<pre><code>
+N M
+A_1 A_2 ... A_N
+</code></pre>
+<h2>输出</h2>
+<p>按顺序输出每组测试数据的答案，每个答案占一行。</p>
+<h2>样例 1</h2>
+<h3>输入</h3>
+<pre><code>
+3
+4 5
+0 3 1 2
+1 20260418
+454
+7 12
+3 1 4 1 5 9 2
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+3
+0
+5
+</code></pre>
+<p>对于第一组数据，可以用三次操作把 $A$ 变成回文：</p>
+<ul>
+<li>选择 $(l, r) = (2, 4)$，此时 $A$ 变为 $(0, 4, 2, 3)$</li>
+<li>选择 $(l, r) = (3, 4)$，此时 $A$ 变为 $(0, 4, 3, 4)$</li>
+<li>再次选择 $(l, r) = (3, 4)$，此时 $A$ 变为 $(0, 4, 4, 0)$</li>
+</ul>
+<p>少于 $3$ 次操作无法做到，因此答案为 $3$。</p></section>
+<section class="task-panel " id="task-panel-G" data-task-panel="G"><h1>G - 子树中的众数</h1>
+<p>英文标题：<code>G - Mode in the Subtree</code></p>
+<p>分值：<code>625</code></p>
+<h2>问题陈述</h2>
+<p>给定一棵有根树，共有 $N$ 个顶点，编号为 $1$ 到 $N$。顶点 $1$ 是根，且顶点 $i$ 的父亲为 $p_i$（满足 $p_i &lt; i$）。</p>
+<p>每个顶点都有一个颜色：顶点 $i$ 的颜色为 $c_i$，其中 $1 \le c_i \le N$。</p>
+<p>对于每个 $v = 1, 2, \ldots, N$，考虑以 $v$ 为根的子树。设 $f_i$ 表示这棵子树中颜色为 $i$ 的顶点数量。</p>
+<p>你需要求出：</p>
+<ul>
+<li>序列 $(f_1, f_2, \ldots, f_N)$ 中的最大值 $m$</li>
+<li>满足 $f_i = m$ 的正整数 $i$（$1 \le i \le N$）的个数 $k$</li>
+</ul>
+<h2>输入 / 输出格式</h2>
+<p>本题采用特殊的输入输出格式。</p>
+<h3>输入格式</h3>
+<p>标准输入会给出整数 $N$，以及整数 $seed$、$M$、$F$、$q_2, q_3, \ldots, q_M$、$d_1, d_2, \ldots, d_M$。</p>
+<p>请根据下面的伪代码还原 $p_2, p_3, \ldots, p_N$ 和 $c_1, c_2, \ldots, c_N$：</p>
+<pre><code>
+state = seed
+
+for i = 2 to N:
+    if i &lt;= M:
+        p[i] = q[i]
+    else:
+        p[i] = (state mod (i - 1)) + 1
+    state = (state * 1103515245 + 12345) mod 2^31
+
+for i = 1 to N:
+    if i &lt;= M:
+        c[i] = d[i]
+    else:
+        c[i] = (state mod F) + 1
+    state = (state * 1103515245 + 12345) mod 2^31
+</code></pre>
+<p>其中，$2^{31} = 2147483648$。计算 $state$ 时需要使用 64 位整数类型。</p>
+<h3>输出格式</h3>
+<p>记当 $v = i$ 时得到的答案为 $(m_i, k_i)$。输出：</p>
+<pre><code>
+(sum_{i=1}^N (m_i xor i) * (k_i xor i)) mod 998244353
+</code></pre>
+<p>其中 $xor$ 表示按位异或。注意计算过程中的溢出。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$2 \le N \le 2.5 \times 10^6$</li>
+<li>$1 \le p_i &lt; i$</li>
+<li>$1 \le c_i \le N$</li>
+<li>$1 \le seed &lt; 2^{31}$</li>
+<li>$2 \le M \le \min(N, 10^5)$</li>
+<li>$1 \le F \le N$</li>
+<li>$1 \le q_i &lt; i$</li>
+<li>$1 \le d_i \le N$</li>
+<li>所有输入值均为整数</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按如下格式给出：</p>
+<pre><code>
+N seed M F
+q_2 q_3 ... q_M
+d_1 d_2 ... d_M
+</code></pre>
+<h2>输出</h2>
+<p>输出</p>
+<pre><code>
+(sum_{i=1}^N (m_i xor i) * (k_i xor i)) mod 998244353
+</code></pre>
+<p>的值。</p>
+<h2>样例 1</h2>
+<h3>输入</h3>
+<pre><code>
+4 454 4 2
+1 2 2
+1 2 2 3
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+29
+</code></pre>
+<p>此时：</p>
+<ul>
+<li>$i = 1$ 时，$m_1 = 2, k_1 = 1$，贡献为 $0$</li>
+<li>$i = 2$ 时，$m_2 = 2, k_2 = 1$，贡献为 $0$</li>
+<li>$i = 3$ 时，$m_3 = 1, k_3 = 1$，贡献为 $4$</li>
+<li>$i = 4$ 时，$m_4 = 1, k_4 = 1$，贡献为 $25$</li>
+</ul>
+<p>因此答案为 $0 + 0 + 4 + 25 = 29$。</p>
+<h2>样例 2</h2>
+<h3>输入</h3>
+<pre><code>
+6 123 2 2
+1
+1 2
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+101
+</code></pre>
+<p>这一组数据中：</p>
+<ul>
+<li>$p = (1, 2, 1, 2, 3)$</li>
+<li>$c = (1, 2, 2, 1, 2, 1)$</li>
+</ul>
+<h2>样例 3</h2>
+<h3>输入</h3>
+<pre><code>
+15 1 4 5
+1 2 3
+5 3 1 3
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+1199
+</code></pre>
+<p>这一组数据中：</p>
+<ul>
+<li>$p = (1, 2, 3, 2, 1, 4, 7, 6, 5, 10, 1, 10, 2, 8)$</li>
+<li>$c = (5, 3, 1, 3, 4, 2, 2, 2, 4, 2, 2, 5, 3, 5, 3)$</li>
+</ul></section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

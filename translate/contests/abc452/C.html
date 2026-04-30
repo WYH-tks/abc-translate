@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C | AtCoder Beginner Contest 452 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc452/translate">本场首页</a>
+      <h1>AtCoder Beginner Contest 452</h1>
+      <nav><a class="task-tab " href="/abc/abc452/translate/A.html"><span>A</span><strong>A - 五节句</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/B.html"><span>B</span><strong>B - 绘制边框</strong></a>
+<a class="task-tab active" href="/abc/abc452/translate/C.html"><span>C</span><strong>C - 鱼骨</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/D.html"><span>D</span><strong>D - 非子序列子串</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/E.html"><span>E</span><strong>E - 你会喜欢 Sigma 问题</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/F.html"><span>F</span><strong>F - 区间逆序对计数</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/G.html"><span>G</span><strong>G - 221 子串</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>C - 鱼骨</h1>
+<p>英文标题：<code>C - Fishbones</code></p>
+<p>分值：300 分</p>
+<h2>问题陈述</h2>
+<p>艺术家 Takasago 制作了一个鱼骨形状的物体。</p>
+<p>该物体由 $N$ 根肋骨和一根脊柱组成。<br>肋骨编号为 $1$ 到 $N$。</p>
+<p>他想在 $N+1$ 根骨头上各写一个字符串，满足以下所有条件。</p>
+<ul>
+<li>写在脊柱上的字符串长度为 $N$。</li>
+</ul>
+<ul>
+<li>对于每根肋骨 $i = 1, \dots, N$，满足以下条件。</li>
+</ul>
+<ul>
+<li>写在肋骨 $i$ 上的字符串长度为 $A_i$。</li>
+</ul>
+<ul>
+<li>写在肋骨 $i$ 上的字符串的第 $B_i$ 个字符等于写在脊柱上的字符串的第 $i$ 个字符。</li>
+</ul>
+<ul>
+<li>写在 $N+1$ 根骨头上的每个字符串都是 $S_1, \cdots, S_M$ 中的一个（允许重复）。</li>
+</ul>
+<p>$S_1, \cdots, S_M$ 是由小写英文字母组成的字符串，且它们互不相同。</p>
+<p>对于每个 $j = 1, \cdots, M$，回答以下问题。</p>
+<ul>
+<li>在满足条件的字符串书写方式中，是否存在一种方式使得写在脊柱上的字符串是 $S_j$？</li>
+</ul>
+<h2>约束条件</h2>
+<ul>
+<li>$N$ 是整数。</li>
+<li>$1 \leq N \leq 10$</li>
+<li>$A_i$ 和 $B_i$ 是整数。$(1 \leq i \leq N)$</li>
+<li>$1 \leq B_i \leq A_i \leq 10$ $(1 \leq i \leq N)$</li>
+<li>$M$ 是整数。</li>
+<li>$1 \leq M \leq 200\,000$</li>
+<li>$S_j$ 是由小写英文字母组成的字符串。$(1 \leq j \leq M)$</li>
+<li>$1 \leq |S_j| \leq 10$ $(1 \leq j \leq M)$</li>
+<li>$S_1, \cdots, S_M$ 互不相同。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\)</div>
+<div class="math-format-line">\(A_1\quad B_1\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(A_N\quad B_N\)</div>
+<div class="math-format-line">\(M\)</div>
+<div class="math-format-line">\(S_1\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(S_M\)</div></div>
+<h2>输出</h2>
+<p>输出 $M$ 行。</p>
+<p>第 $j$ 行 $(1 \leq j \leq M)$ 应包含 <code>Yes</code>，如果存在一种满足条件的字符串书写方式，且写在脊柱上的字符串是 $S_j$；否则输出 <code>No</code>。</p>
+<h2>样例 1</h2>
+<h3>样例输入 1</h3>
+<pre><code>
+5
+5 3
+5 2
+4 1
+5 1
+3 2
+8
+retro
+chris
+itchy
+tuna
+crab
+rock
+cod
+ash
+</code></pre>
+<h3>样例输出 1</h3>
+<pre><code>
+Yes
+Yes
+No
+No
+No
+No
+No
+No
+</code></pre>
+<p>通过在肋骨 1, 2, 3, 4, 5 上分别写上 <code>chris</code>, <code>retro</code>, <code>tuna</code>, <code>retro</code>, <code>cod</code>，可以满足条件，并在脊柱上写上 <code>retro</code>。</p>
+<ul>
+<li><code>retro</code> 的长度是 5。</li>
+</ul>
+<ul>
+<li>对于每根肋骨，满足以下条件。</li>
+</ul>
+<ul>
+<li>写在肋骨 1 上的字符串是 <code>chris</code>，长度为 5。它的第三个字符是 <code>r</code>，等于 <code>retro</code> 的第一个字符。</li>
+</ul>
+<ul>
+<li>写在肋骨 2 上的字符串是 <code>retro</code>，长度为 5。它的第二个字符是 <code>e</code>，等于 <code>retro</code> 的第二个字符。</li>
+</ul>
+<ul>
+<li>写在肋骨 3 上的字符串是 <code>tuna</code>，长度为 4。它的第一个字符是 <code>t</code>，等于 <code>retro</code> 的第三个字符。</li>
+</ul>
+<ul>
+<li>写在肋骨 4 上的字符串是 <code>retro</code>，长度为 5。它的第一个字符是 <code>r</code>，等于 <code>retro</code> 的第四个字符。</li>
+</ul>
+<ul>
+<li>写在肋骨 5 上的字符串是 <code>cod</code>，长度为 3。它的第二个字符是 <code>o</code>，等于 <code>retro</code> 的第五个字符。</li>
+</ul>
+<p>通过在肋骨 1, 2, 3, 4, 5 上分别写上 <code>itchy</code>, <code>chris</code>, <code>rock</code>, <code>itchy</code>, <code>ash</code>，可以满足条件，并在脊柱上写上 <code>chris</code>。</p>
+<h2>样例 2</h2>
+<h3>样例输入 2</h3>
+<pre><code>
+5
+5 1
+5 2
+5 3
+5 4
+5 5
+8
+retro
+chris
+itchy
+tuna
+crab
+rock
+cod
+ash
+</code></pre>
+<h3>样例输出 2</h3>
+<pre><code>
+Yes
+Yes
+Yes
+No
+No
+No
+No
+No
+</code></pre>
+    </article>
+  </main>
+</body>
+</html>

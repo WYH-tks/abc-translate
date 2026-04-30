@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E | Ｓｋｙ Inc, Programming Contest 2026 (AtCoder Beginner Contest 455) 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc455/translate">本场首页</a>
+      <h1>Ｓｋｙ Inc, Programming Contest 2026 (AtCoder Beginner Contest 455)</h1>
+      <nav><a class="task-tab " href="/abc/abc455/translate/A.html"><span>A</span><strong>A - 455</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/B.html"><span>B</span><strong>B - 螺旋星系</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/C.html"><span>C</span><strong>C - 消失</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/D.html"><span>D</span><strong>D - 卡片堆查询</strong></a>
+<a class="task-tab active" href="/abc/abc455/translate/E.html"><span>E</span><strong>E - 不平衡的 ABC 子串</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/F.html"><span>F</span><strong>F - 合并史莱姆 2</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/G.html"><span>G</span><strong>G - 平衡子数组</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>E - 不平衡的 ABC 子串</h1>
+<p>英文标题：<code>E - Unbalanced ABC Substrings</code></p>
+<p>分值：<code>450 分</code></p>
+<h2>问题陈述</h2>
+<p>给定一个由字符 A、B 和 C 组成的字符串 $S$。</p>
+<p>$S$ 共有 $\frac{N(N+1)}{2}$ 个非空子串。请统计其中满足以下条件的子串数量：</p>
+<ul>
+<li>子串中 A、B 和 C 的出现次数互不相同。</li>
+</ul>
+<p>即使两个子串内容相同，只要它们在 $S$ 中的位置不同，就视为不同的子串。</p>
+<p>**什么是子串？**<br>$S$ 的子串是指通过从 $S$ 的开头删除零个或多个字符，以及从 $S$ 的末尾删除零个或多个字符得到的字符串。<br>例如，AB 是 ABC 的子串，但 AC 不是 ABC 的子串。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq N \leq 2 \times 10^5$</li>
+<li>$|S| = N$</li>
+<li>$N$ 是整数</li>
+<li>$S$ 仅由字符 A、B 和 C 组成</li>
+</ul>
+<h2>输入</h2>
+<p>输入通过标准输入给出，格式如下：</p>
+<pre><code>
+N
+S
+</code></pre>
+<h2>输出</h2>
+<p>输出一行答案。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+6
+AABBCC
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+4
+</code></pre>
+<p>**解释**：<br>从 $S$ 开头删除 0 个字符，末尾删除 3 个字符得到子串 AAB，满足条件。<br>从 $S$ 开头删除 1 个字符，末尾删除 2 个字符得到子串 ABB，满足条件。<br>从 $S$ 开头删除 2 个字符，末尾删除 1 个字符得到子串 BBC，满足条件。<br>从 $S$ 开头删除 3 个字符，末尾删除 0 个字符得到子串 BCC，满足条件。<br>其他子串均不满足条件。</p>
+<h2>样例输入 2</h2>
+<pre><code>
+6
+ABCABC
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+0
+</code></pre>
+<p>**解释**：<br>没有满足条件的子串。</p>
+<h2>样例输入 3</h2>
+<pre><code>
+10
+ACABCAABAB
+</code></pre>
+<h2>样例输出 3</h2>
+<pre><code>
+17
+</code></pre>
+    </article>
+  </main>
+</body>
+</html>

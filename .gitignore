@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+students.json
+abc_cache.json
+abc_cache.json.lock
+translate/update_translate.lock
+translate/siliconflow.env
+translate/__pycache__/

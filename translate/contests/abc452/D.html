@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D | AtCoder Beginner Contest 452 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc452/translate">本场首页</a>
+      <h1>AtCoder Beginner Contest 452</h1>
+      <nav><a class="task-tab " href="/abc/abc452/translate/A.html"><span>A</span><strong>A - 五节句</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/B.html"><span>B</span><strong>B - 绘制边框</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/C.html"><span>C</span><strong>C - 鱼骨</strong></a>
+<a class="task-tab active" href="/abc/abc452/translate/D.html"><span>D</span><strong>D - 非子序列子串</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/E.html"><span>E</span><strong>E - 你会喜欢 Sigma 问题</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/F.html"><span>F</span><strong>F - 区间逆序对计数</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/G.html"><span>G</span><strong>G - 221 子串</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>D - 非子序列子串</h1>
+<p>英文标题：<code>D - No-Subsequence Substring</code></p>
+<p>分值：<code>400</code></p>
+<h2>问题陈述</h2>
+<p>给定由小写英文字母组成的字符串 $S$ 和 $T$。</p>
+<p>在 $S$ 的所有非空子串 $s$ 中，统计那些**不**包含 $T$ 作为其（不一定连续的）子序列的子串数量。</p>
+<p>这里，即使两个子串作为字符串是相等的，只要它们在 $S$ 中的选取位置不同，就被视为不同的子串。</p>
+<p>什么是子串？<br>字符串 $X$ 的一个子串是指从 $X$ 的开头删除零个或多个字符，并从 $X$ 的末尾删除零个或多个字符后得到的字符串。</p>
+<p>什么是子序列？<br>字符串 $X$ 的一个子序列是指从 $X$ 中删除零个或多个元素，并将剩余元素按原始顺序排列后得到的字符串。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$S$ 是一个由小写英文字母组成的字符串。</li>
+<li>$1 \le |S| \le 2 \times 10^5$，其中 $|S|$ 是 $S$ 的长度。</li>
+<li>$T$ 是一个由小写英文字母组成的字符串。</li>
+<li>$1 \le |T| \le 50$，其中 $|T|$ 是 $T$ 的长度。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<pre><code>
+S
+T
+</code></pre>
+<h2>输出</h2>
+<p>输出答案。</p>
+<h2>样例 1</h2>
+<p>**样例输入 1**</p>
+<pre><code>
+abrakadabra
+aba
+</code></pre>
+<p>**样例输出 1**</p>
+<pre><code>
+51
+</code></pre>
+<p>例如，由 $S$ 的第 1 到第 3 个字符组成的子串 <code>abr</code> 不包含 $T$ 作为子序列。<br>包括这个子串在内，共有 51 个满足条件的子串，例如 <code>k</code>（仅 $S$ 的第 5 个字符）和 <code>akada</code>（$S$ 的第 4 到第 8 个字符）。</p>
+<p>注意，字符串 <code>abr</code> 既可以作为 $S$ 的第 1 到第 3 个字符的子串获得，也可以作为第 8 到第 10 个字符的子串获得，但由于它们取自不同的位置，因此被分别计数。</p>
+<h2>样例 2</h2>
+<p>**样例输入 2**</p>
+<pre><code>
+aaaaa
+a
+</code></pre>
+<p>**样例输出 2**</p>
+<pre><code>
+0
+</code></pre>
+<p>$S$ 的所有非空子串都包含 $T$ 作为子序列。</p>
+<p>因此，没有满足条件的子串，所以输出 0。</p>
+<h2>样例 3</h2>
+<p>**样例输入 3**</p>
+<pre><code>
+rdddrdtdcdrrdcredctdordoeecrotet
+dcre
+</code></pre>
+<p>**样例输出 3**</p>
+<pre><code>
+263
+</code></pre>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F | AtCoder Beginner Contest 451 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc451/translate">本场首页</a>
+      <h1>AtCoder Beginner Contest 451</h1>
+      <nav><a class="task-tab " href="/abc/abc451/translate/A.html"><span>A</span><strong>A - 非法字符串</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/B.html"><span>B</span><strong>B - 人员变动</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/C.html"><span>C</span><strong>C - 林下植被</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/D.html"><span>D</span><strong>D - 拼接2的幂次</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/E.html"><span>E</span><strong>E - 树距离</strong></a>
+<a class="task-tab active" href="/abc/abc451/translate/F.html"><span>F</span><strong>F - 构造二分图 3</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/G.html"><span>G</span><strong>G - 最小异或路径</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>F - 构造二分图 3</h1>
+<p>英文标题：<code>F - Make Bipartite 3</code></p>
+<p>分值：<code>500 points</code></p>
+<h2>问题陈述</h2>
+<p>有一个无向图 $G$，包含编号为 $1$ 到 $N$ 的 $N$ 个顶点，初始时没有边。</p>
+<p>给出 $Q$ 次查询。在第 $i$ 次查询中，向图 $G$ 中添加一条连接顶点 $u_i$ 和 $v_i$ 的边。</p>
+<p>在处理完每次查询后，立即判断是否可以将 $G$ 的每个顶点染成白色或黑色，使得满足以下条件。如果可能，求出染成黑色的最小顶点数。</p>
+<ul>
+<li>对于每条边，其两个端点的颜色不同。</li>
+</ul>
+<h2>约束条件</h2>
+<ul>
+<li>$2 \le N \le 2 \times 10^5$</li>
+<li>$1 \le Q \le 2 \times 10^5$</li>
+<li>$1 \le u_i \lt v_i \le N$</li>
+<li>$(u_i, v_i) \ne (u_j, v_j) \ (i \ne j)$</li>
+<li>所有输入值均为整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\quad Q\)</div>
+<div class="math-format-line">\(u_1\quad v_1\)</div>
+<div class="math-format-line">\(u_2\quad v_2\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(u_Q\quad v_Q\)</div></div>
+<h2>输出</h2>
+<p>输出 $Q$ 行。</p>
+<p>第 $i$ 行应包含处理完第 $i$ 次查询后图 $G$ 的以下值：</p>
+<ul>
+<li>如果存在有效染色方案，输出染成黑色的最小顶点数。</li>
+<li>如果不存在有效染色方案，输出 $-1$。</li>
+</ul>
+<h2>样例输入 1</h2>
+<pre><code>
+4 4
+1 2
+2 3
+3 4
+1 3
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+1
+1
+2
+-1
+</code></pre>
+<p>在处理完第 1、2、3 次查询后，存在有效染色方案。</p>
+<p>例如，在处理完第 3 次查询后，顶点 1、2、3、4 可以分别染成白色、黑色、白色、黑色。不存在染成黑色顶点数更少的方案，因此输出 2。</p>
+<p>在处理完第 4 次查询后，不存在有效染色方案。因此输出 $-1$。</p>
+<h2>样例输入 2</h2>
+<pre><code>
+10 10
+1 10
+6 7
+2 7
+4 9
+5 9
+6 10
+7 8
+2 5
+3 4
+8 10
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+1
+2
+2
+3
+3
+3
+3
+4
+4
+4
+</code></pre>
+    </article>
+  </main>
+</body>
+</html>

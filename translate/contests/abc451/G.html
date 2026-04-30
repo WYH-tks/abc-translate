@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G | AtCoder Beginner Contest 451 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc451/translate">本场首页</a>
+      <h1>AtCoder Beginner Contest 451</h1>
+      <nav><a class="task-tab " href="/abc/abc451/translate/A.html"><span>A</span><strong>A - 非法字符串</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/B.html"><span>B</span><strong>B - 人员变动</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/C.html"><span>C</span><strong>C - 林下植被</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/D.html"><span>D</span><strong>D - 拼接2的幂次</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/E.html"><span>E</span><strong>E - 树距离</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/F.html"><span>F</span><strong>F - 构造二分图 3</strong></a>
+<a class="task-tab active" href="/abc/abc451/translate/G.html"><span>G</span><strong>G - 最小异或路径</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>G - 最小异或路径</h1>
+<p>英文标题：<code>G - Minimum XOR Walk</code></p>
+<p>分值：<code>600 points</code></p>
+<h2>问题陈述</h2>
+<p>给定一个简单连通无向图，包含 $N$ 个顶点和 $M$ 条边。顶点编号为 $1$ 到 $N$，边编号为 $1$ 到 $M$；第 $i$ 条边是连接顶点 $U_i$ 和 $V_i$ 的无向边，权重为 $W_i$。</p>
+<p>定义连接两个顶点的路径的权重为该路径中所有边权重的异或和。如果同一条边被多次经过，则该边的权重会多次参与异或计算。</p>
+<p>给定一个非负整数 $K$。求满足条件的整数对 $(x, y)$（$1 \leq x &lt; y \leq N$）的数量，使得连接顶点 $x$ 和 $y$ 的路径的最小权重不超过 $K$。</p>
+<p>共有 $T$ 个测试用例，请分别解决每个测试用例。</p>
+<p>**什么是路径？**<br>在无向图 $G$ 中，对于顶点 $X$ 和 $Y$，交替排列的 $k$ 个顶点和 $k-1$ 条边的序列 $(v_1, e_1, v_2, \dots, v_{k-1}, e_{k-1}, v_k)$ 称为从顶点 $X$ 到 $Y$ 的路径，其中 $v_1 = X$，$v_k = Y$，且对于每个 $i = 1, 2, \dots, k-1$，$e_i$ 是连接 $v_i$ 和 $v_{i+1}$ 的边。</p>
+<p>**什么是异或？**<br>非负整数 $A$ 和 $B$ 的按位异或 $A \oplus B$ 定义如下：</p>
+<ul>
+<li>在 $A \oplus B$ 的二进制表示中，$2^k$（$k \geq 0$）位的数字为 $1$，当且仅当 $A$ 和 $B$ 的 $2^k$ 位数字中恰好有一个为 $1$，否则为 $0$。</li>
+</ul>
+<p>例如，$3 \oplus 5 = 6$（二进制：$011 \oplus 101 = 110$）。<br>一般情况下，$k$ 个非负整数 $p_1, p_2, p_3, \dots, p_k$ 的按位异或定义为 $(\dots ((p_1 \oplus p_2) \oplus p_3) \oplus \dots \oplus p_k)$，可以证明这与 $p_1, p_2, p_3, \dots, p_k$ 的顺序无关。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq T \leq 10^5$</li>
+<li>$2 \leq N \leq 2 \times 10^5$</li>
+<li>$N-1 \leq M \leq 2 \times 10^5$</li>
+<li>$0 \leq K &lt; 2^{30}$</li>
+<li>$1 \leq U_i &lt; V_i \leq N$</li>
+<li>$0 \leq W_i &lt; 2^{30}$</li>
+<li>给定的图是简单且连通的。</li>
+<li>所有输入值均为整数。</li>
+<li>单个输入中所有测试用例的 $N$ 之和不超过 $2 \times 10^5$。</li>
+<li>单个输入中所有测试用例的 $M$ 之和不超过 $2 \times 10^5$。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(T\)</div>
+<div class="math-format-line">\(case_1\)</div>
+<div class="math-format-line">\(case_2\)</div>
+<div class="math-format-line">\(...\)</div>
+<div class="math-format-line">\(case_T\)</div></div>
+<p>其中，$\mathrm{case}_i$ 表示第 $i$ 个测试用例的输入。每个测试用例的输入格式如下：</p>
+<div class="math-format"><div class="math-format-line">\(N\quad M\quad K\)</div>
+<div class="math-format-line">\(U_1\quad V_1\quad W_1\)</div>
+<div class="math-format-line">\(U_2\quad V_2\quad W_2\)</div>
+<div class="math-format-line">\(...\)</div>
+<div class="math-format-line">\(U_M\quad V_M\quad W_M\)</div></div>
+<h2>输出</h2>
+<p>输出 $T$ 行。第 $i$ 行应包含第 $i$ 个测试用例的答案。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+3
+4 4 2
+3 4 3
+1 3 4
+1 2 3
+2 3 2
+5 7 14032
+1 2 24681
+3 5 25665
+1 5 14154
+2 3 23215
+1 3 21259
+4 5 24874
+3 4 26495
+8 10 109312507
+6 8 793188457
+7 8 501937135
+1 2 954888411
+2 7 109497327
+1 6 791995625
+2 6 665857693
+1 3 101233808
+1 7 114788578
+4 6 953503358
+5 8 624700613
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+4
+9
+22
+</code></pre>
+<p>在第一个测试用例中，例如，依次访问顶点 $1, 3, 2, 1, 3$ 的路径权重为 $4 \oplus 2 \oplus 3 \oplus 4 = 1$。</p>
+<p>可以证明，每对不同顶点之间的最小路径权重如下：</p>
+<ul>
+<li>顶点 $1$ 和 $2$：最小 $3$</li>
+<li>顶点 $1$ 和 $3$：最小 $1$</li>
+<li>顶点 $1$ 和 $4$：最小 $2$</li>
+<li>顶点 $2$ 和 $3$：最小 $2$</li>
+<li>顶点 $2$ 和 $4$：最小 $1$</li>
+<li>顶点 $3$ 和 $4$：最小 $3$</li>
+</ul>
+<p>其中，有 $4$ 对的最小值不超过 $K(=2)$。因此，第一行输出 $4$。</p>
+    </article>
+  </main>
+</body>
+</html>

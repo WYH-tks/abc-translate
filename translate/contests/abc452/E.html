@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E | AtCoder Beginner Contest 452 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc452/translate">本场首页</a>
+      <h1>AtCoder Beginner Contest 452</h1>
+      <nav><a class="task-tab " href="/abc/abc452/translate/A.html"><span>A</span><strong>A - 五节句</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/B.html"><span>B</span><strong>B - 绘制边框</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/C.html"><span>C</span><strong>C - 鱼骨</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/D.html"><span>D</span><strong>D - 非子序列子串</strong></a>
+<a class="task-tab active" href="/abc/abc452/translate/E.html"><span>E</span><strong>E - 你会喜欢 Sigma 问题</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/F.html"><span>F</span><strong>F - 区间逆序对计数</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/G.html"><span>G</span><strong>G - 221 子串</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>E - 你会喜欢 Sigma 问题</h1>
+<p>英文标题：<code>E - You WILL Like Sigma Problem</code></p>
+<p>分值：<code>450 points</code></p>
+<h2>问题陈述</h2>
+<p>你今天的幸运希腊字母是 sigma。解决这个使用了两次 sigma 的问题，好运一定会降临。</p>
+<p>给定一个长度为 $N$ 的正整数序列 $A = (A_1, \cdots, A_N)$ 和一个长度为 $M$ 的正整数序列 $B = (B_1, \cdots, B_M)$。</p>
+<p>求 $\displaystyle \sum_{i=1}^{N} \sum_{j=1}^{M} A_i \cdot B_j \cdot (i \bmod j)$ 的值，并对 $998244353$ 取模。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq N,M \leq 5 \times 10^5$</li>
+<li>$1 \leq A_i, B_j \leq 5 \times 10^5$</li>
+<li>所有输入值都是整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\quad M\)</div>
+<div class="math-format-line">\(A_1\quad A_2\quad \cdots\quad A_N\)</div>
+<div class="math-format-line">\(B_1\quad B_2\quad \cdots\quad B_M\)</div></div>
+<h2>输出</h2>
+<p>在一行输出答案。</p>
+<h2>样例 1</h2>
+<p>样例输入 1</p>
+<pre><code>
+6 4
+1 6 9 2 3 1
+1 10 3 7
+</code></pre>
+<p>样例输出 1</p>
+<pre><code>
+508
+</code></pre>
+<p>以下 24 个值的和为 508。</p>
+<ul>
+<li>$A_1 \cdot B_1 \cdot (1 \bmod 1) = 1 \cdot 1 \cdot 0 = 0$</li>
+<li>$A_1 \cdot B_2 \cdot (1 \bmod 2) = 1 \cdot 10 \cdot 1 = 10$</li>
+<li>$A_1 \cdot B_3 \cdot (1 \bmod 3) = 1 \cdot 3 \cdot 1 = 3$</li>
+<li>$A_1 \cdot B_4 \cdot (1 \bmod 4) = 1 \cdot 7 \cdot 1 = 7$</li>
+<li>$A_2 \cdot B_1 \cdot (2 \bmod 1) = 6 \cdot 1 \cdot 0 = 0$</li>
+<li>$A_2 \cdot B_2 \cdot (2 \bmod 2) = 6 \cdot 10 \cdot 0 = 0$</li>
+<li>$A_2 \cdot B_3 \cdot (2 \bmod 3) = 6 \cdot 3 \cdot 2 = 36$</li>
+<li>$A_2 \cdot B_4 \cdot (2 \bmod 4) = 6 \cdot 7 \cdot 2 = 84$</li>
+<li>$A_3 \cdot B_1 \cdot (3 \bmod 1) = 9 \cdot 1 \cdot 0 = 0$</li>
+<li>$A_3 \cdot B_2 \cdot (3 \bmod 2) = 9 \cdot 10 \cdot 1 = 90$</li>
+<li>$A_3 \cdot B_3 \cdot (3 \bmod 3) = 9 \cdot 3 \cdot 0 = 0$</li>
+<li>$A_3 \cdot B_4 \cdot (3 \bmod 4) = 9 \cdot 7 \cdot 3 = 189$</li>
+<li>$A_4 \cdot B_1 \cdot (4 \bmod 1) = 2 \cdot 1 \cdot 0 = 0$</li>
+<li>$A_4 \cdot B_2 \cdot (4 \bmod 2) = 2 \cdot 10 \cdot 0 = 0$</li>
+<li>$A_4 \cdot B_3 \cdot (4 \bmod 3) = 2 \cdot 3 \cdot 1 = 6$</li>
+<li>$A_4 \cdot B_4 \cdot (4 \bmod 4) = 2 \cdot 7 \cdot 0 = 0$</li>
+<li>$A_5 \cdot B_1 \cdot (5 \bmod 1) = 3 \cdot 1 \cdot 0 = 0$</li>
+<li>$A_5 \cdot B_2 \cdot (5 \bmod 2) = 3 \cdot 10 \cdot 1 = 30$</li>
+<li>$A_5 \cdot B_3 \cdot (5 \bmod 3) = 3 \cdot 3 \cdot 2 = 18$</li>
+<li>$A_5 \cdot B_4 \cdot (5 \bmod 4) = 3 \cdot 7 \cdot 1 = 21$</li>
+<li>$A_6 \cdot B_1 \cdot (6 \bmod 1) = 1 \cdot 1 \cdot 0 = 0$</li>
+<li>$A_6 \cdot B_2 \cdot (6 \bmod 2) = 1 \cdot 10 \cdot 0 = 0$</li>
+<li>$A_6 \cdot B_3 \cdot (6 \bmod 3) = 1 \cdot 3 \cdot 0 = 0$</li>
+<li>$A_6 \cdot B_4 \cdot (6 \bmod 4) = 1 \cdot 7 \cdot 2 = 14$</li>
+</ul>
+<h2>样例 2</h2>
+<p>样例输入 2</p>
+<pre><code>
+20 20
+36625 195265 98908 111868 111868 47382 147644 472464 472464 416653 111868 195265 327972 327972 262769 75439 381156 451275 36625 195265
+327972 111868 416653 177330 340019 262769 47382 262769 47382 340019 47382 262769 327972 327972 359676 381156 327972 36625 451275 381156
+</code></pre>
+<p>样例输出 2</p>
+<pre><code>
+58141644
+</code></pre>
+    </article>
+  </main>
+</body>
+</html>

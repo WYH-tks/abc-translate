@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for started ABC contests and generate translations
+
+[Timer]
+OnCalendar=*-*-* *:00/10:30
+AccuracySec=30s
+Persistent=true
+Unit=abc-translate-update.service
+
+[Install]
+WantedBy=timers.target

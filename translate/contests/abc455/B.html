@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B | Ｓｋｙ Inc, Programming Contest 2026 (AtCoder Beginner Contest 455) 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc455/translate">本场首页</a>
+      <h1>Ｓｋｙ Inc, Programming Contest 2026 (AtCoder Beginner Contest 455)</h1>
+      <nav><a class="task-tab " href="/abc/abc455/translate/A.html"><span>A</span><strong>A - 455</strong></a>
+<a class="task-tab active" href="/abc/abc455/translate/B.html"><span>B</span><strong>B - 螺旋星系</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/C.html"><span>C</span><strong>C - 消失</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/D.html"><span>D</span><strong>D - 卡片堆查询</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/E.html"><span>E</span><strong>E - 不平衡的 ABC 子串</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/F.html"><span>F</span><strong>F - 合并史莱姆 2</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/G.html"><span>G</span><strong>G - 平衡子数组</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>B - 螺旋星系</h1>
+<p>英文标题：<code>B - Spiral Galaxy</code></p>
+<p>分值：<code>200 points</code></p>
+<h2>问题陈述</h2>
+<p>有一个 $H$ 行 $W$ 列的网格。从上往下数第 $i$ 行、从左往右数第 $j$ 列的格子记作 $(i,j)$。</p>
+<p>每个格子被涂成白色或黑色。网格信息由 $H$ 个长度为 $W$ 的字符串 $S_1, S_2, \ldots, S_H$ 给出：如果 $S_i$ 的第 $j$ 个字符是 <code>.</code>，则格子 $(i,j)$ 是白色；如果是 <code>#</code>，则是黑色。</p>
+<p>请找出网格中满足点对称着色的矩形区域数量。</p>
+<p>更正式地说，请找出满足以下所有条件的整数元组 $(h_1, h_2, w_1, w_2)$ 的数量：</p>
+<ul>
+<li>$1 \leq h_1 \leq h_2 \leq H$</li>
+<li>$1 \leq w_1 \leq w_2 \leq W$</li>
+<li>对于所有满足 $h_1 \leq i \leq h_2$ 和 $w_1 \leq j \leq w_2$ 的整数 $i,j$，格子 $(i,j)$ 和格子 $(h_1 + h_2 - i, w_1 + w_2 - j)$ 的颜色相同。</li>
+</ul>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq H, W \leq 10$</li>
+<li>$H$ 和 $W$ 是整数</li>
+<li>$S_i$ 是由 <code>.</code> 和 <code>#</code> 组成的长度为 $W$ 的字符串</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(H\quad W\)</div>
+<div class="math-format-line">\(S_1\)</div>
+<div class="math-format-line">\(S_2\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(S_H\)</div></div>
+<h2>输出</h2>
+<p>输出答案。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+3 2
+.#
+#.
+##
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+10
+</code></pre>
+<p>如上图所示，答案是 10。</p>
+<h2>样例输入 2</h2>
+<pre><code>
+4 5
+.#.#.
+####.
+##..#
+....#
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+54
+</code></pre>
+    </article>
+  </main>
+</body>
+</html>

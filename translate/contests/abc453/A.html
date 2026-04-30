@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A | AtCoder Beginner Contest 453 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc453/translate">本场首页</a>
+      <h1>AtCoder Beginner Contest 453</h1>
+      <nav><a class="task-tab active" href="/abc/abc453/translate/A.html"><span>A</span><strong>A - 去除前导 o</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/B.html"><span>B</span><strong>B - 传感器数据记录</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/C.html"><span>C</span><strong>C - 偷瞄次数</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/D.html"><span>D</span><strong>D - 直进</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/E.html"><span>E</span><strong>E - 队伍划分</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/F.html"><span>F</span><strong>F - 避免分割</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/G.html"><span>G</span><strong>G - 复制查询</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>A - 去除前导 o</h1>
+<p>英文标题：<code>A - Trimo</code></p>
+<p>分值：100 points</p>
+<h2>问题陈述</h2>
+<p>给定一个长度为 $N$ 的字符串 $S$。</p>
+<p>输出将 $S$ 中所有开头的连续字符 <code>o</code> 移除后得到的字符串。</p>
+<p>如果 $S$ 中的所有字符都是 <code>o</code>，则输出一个空字符串。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$N$ 是一个整数，满足 $1 \le N \le 50$。</li>
+<li>$S$ 是一个长度为 $N$ 的字符串，由小写英文字母组成。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<pre><code>
+N
+S
+</code></pre>
+<h2>输出</h2>
+<p>输出答案。</p>
+<h2>样例 1</h2>
+<p>**样例输入 1**</p>
+<pre><code>
+7
+ooparts
+</code></pre>
+<p>**样例输出 1**</p>
+<pre><code>
+parts
+</code></pre>
+<p>从 <code>ooparts</code> 中移除所有开头的连续 <code>o</code> 后得到 <code>parts</code>。</p>
+<h2>样例 2</h2>
+<p>**样例输入 2**</p>
+<pre><code>
+6
+abcooo
+</code></pre>
+<p>**样例输出 2**</p>
+<pre><code>
+abcooo
+</code></pre>
+<p>第一个字符可能不是 <code>o</code>。</p>
+<h2>样例 3</h2>
+<p>**样例输入 3**</p>
+<pre><code>
+5
+ooooo
+</code></pre>
+<p>**样例输出 3**</p>
+<pre><code>
+
+</code></pre>
+<p>所有字符可能都是 <code>o</code>。</p>
+    </article>
+  </main>
+</body>
+</html>

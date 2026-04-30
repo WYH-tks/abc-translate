@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F | Ｓｋｙ Inc, Programming Contest 2026 (AtCoder Beginner Contest 455) 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc455/translate">本场首页</a>
+      <h1>Ｓｋｙ Inc, Programming Contest 2026 (AtCoder Beginner Contest 455)</h1>
+      <nav><a class="task-tab " href="/abc/abc455/translate/A.html"><span>A</span><strong>A - 455</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/B.html"><span>B</span><strong>B - 螺旋星系</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/C.html"><span>C</span><strong>C - 消失</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/D.html"><span>D</span><strong>D - 卡片堆查询</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/E.html"><span>E</span><strong>E - 不平衡的 ABC 子串</strong></a>
+<a class="task-tab active" href="/abc/abc455/translate/F.html"><span>F</span><strong>F - 合并史莱姆 2</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/G.html"><span>G</span><strong>G - 平衡子数组</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>F - 合并史莱姆 2</h1>
+<p>英文标题：<code>F - Merge Slimes 2</code></p>
+<p>分值：<code>525 points</code></p>
+<h2>问题陈述</h2>
+<p>有一个初始全为 $0$ 的长度为 $N$ 的非负整数序列 $A$。按顺序处理 $Q$ 个查询。</p>
+<p>对于第 $q$ 个查询，给定满足 $1 \leq l_q \leq r_q \leq N$ 的整数 $l_q, r_q$ 和一个正整数 $a_q$。按顺序执行以下操作：</p>
+<p>1. 将 $a_q$ 加到 $A_{l_q}, A_{l_q+1}, \dots, A_{r_q}$ 的每个元素上。<br>2. 令 $M = r_q - l_q + 1$，$B = (B_1, B_2, \dots, B_M) = (A_{l_q}, A_{l_q+1}, \dots, A_{r_q})$，求解以下问题：</p>
+<p>有 $M$ 个编号为 $1,2,\dots,M$ 的史莱姆，其中第 $m$ 个史莱姆的重量为 $B_m$。</p>
+<p>重复进行 $M-1$ 次选择两个史莱姆合并的操作。</p>
+<p>当重量为 $x$ 和 $y$ 的史莱姆合并时，会产生一个重量为 $x+y$ 的史莱姆，原来的两个史莱姆消失，并产生 $x \times y$ 的代价。</p>
+<p>求所有 $M-1$ 次操作的最小总代价，结果对 $998244353$ 取模。</p>
+<p>注意每个查询中对 $A$ 的修改会影响到后续查询。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq N \leq 10^5$</li>
+<li>$1 \leq Q \leq 10^5$</li>
+<li>$1 \leq l_q \leq r_q \leq N$</li>
+<li>$1 \leq a_q \leq 10^9$</li>
+<li>所有输入值均为整数</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\quad Q\)</div>
+<div class="math-format-line">\(l_1\quad r_1\quad a_1\)</div>
+<div class="math-format-line">\(l_2\quad r_2\quad a_2\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(l_Q\quad r_Q\quad a_Q\)</div></div>
+<h2>输出</h2>
+<p>输出共 $Q$ 行。第 $q$ 行应包含第 $q$ 个查询的答案。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+5 4
+1 3 22
+3 4 13
+5 5 455
+1 5 1000000000
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+1452
+455
+0
+21421644
+</code></pre>
+<p>第一个查询后，$A = (22,22,22,0,0)$ 且 $B = (22,22,22)$。首先合并第一个和第三个史莱姆产生 $22 \times 22 = 484$ 的代价，然后合并剩下的两个史莱姆产生 $22 \times 44 = 968$ 的代价，总代价为 $484 + 968 = 1452$。这是可能的最小总代价。</p>
+<p>第二个查询后，$A = (22,22,35,13,0)$ 且 $B = (35,13)$。答案为 $35 \times 13 = 455$。</p>
+    </article>
+  </main>
+</body>
+</html>

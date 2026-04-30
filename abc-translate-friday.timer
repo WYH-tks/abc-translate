@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly ABC translation check
+
+[Timer]
+OnCalendar=Sat *-*-* 20:01:00
+AccuracySec=1min
+Persistent=true
+Unit=abc-translate-update.service
+
+[Install]
+WantedBy=timers.target

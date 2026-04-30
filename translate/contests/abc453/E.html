@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E | AtCoder Beginner Contest 453 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc453/translate">本场首页</a>
+      <h1>AtCoder Beginner Contest 453</h1>
+      <nav><a class="task-tab " href="/abc/abc453/translate/A.html"><span>A</span><strong>A - 去除前导 o</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/B.html"><span>B</span><strong>B - 传感器数据记录</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/C.html"><span>C</span><strong>C - 偷瞄次数</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/D.html"><span>D</span><strong>D - 直进</strong></a>
+<a class="task-tab active" href="/abc/abc453/translate/E.html"><span>E</span><strong>E - 队伍划分</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/F.html"><span>F</span><strong>F - 避免分割</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/G.html"><span>G</span><strong>G - 复制查询</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>E - 队伍划分</h1>
+<p>英文标题：<code>E - Team Division</code></p>
+<p>分值：<code>475 points</code></p>
+<h2>问题陈述</h2>
+<p>将 $N$ 名玩家（玩家 $1$, 玩家 $2$, $\ldots$, 玩家 $N$）分成两个（可区分的）队伍 $A$ 和 $B$，并满足以下所有条件。</p>
+<ul>
+<li>每个队伍至少包含一名玩家。</li>
+<li>每个玩家要么属于队伍 $A$，要么属于队伍 $B$，但不能同时属于两个队伍。</li>
+<li>玩家 $i$ 所属的队伍的人数至少为 $L_i$，至多为 $R_i$。</li>
+</ul>
+<p>求满足条件的分队方案数，并将结果对 $998244353$ 取模后输出。</p>
+<p>如果存在一名玩家在两种分队方案中属于不同的队伍，则认为这两种方案是不同的。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$2 \leq N \leq 2 \times 10^5$</li>
+<li>$1 \leq L_i \leq R_i \leq N-1$</li>
+<li>所有输入值均为整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\)</div>
+<div class="math-format-line">\(L_1\quad R_1\)</div>
+<div class="math-format-line">\(L_2\quad R_2\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(L_N\quad R_N\)</div></div>
+<h2>输出</h2>
+<p>输出有效分队方案的数量，并对 $998244353$ 取模。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+3
+1 1
+1 2
+2 2
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+2
+</code></pre>
+<p>以下两种分队方案满足条件。</p>
+<ul>
+<li>玩家 1：队伍 A，玩家 2：队伍 B，玩家 3：队伍 B</li>
+<li>玩家 1：队伍 B，玩家 2：队伍 A，玩家 3：队伍 A</li>
+</ul>
+<p>由于 $2 \bmod 998244353$ 是 $2$，所以输出 $2$。</p>
+<h2>样例输入 2</h2>
+<pre><code>
+6
+1 5
+1 5
+2 5
+1 3
+3 5
+2 5
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+30
+</code></pre>
+<p>共有 $30$ 种有效的分队方案。</p>
+    </article>
+  </main>
+</body>
+</html>

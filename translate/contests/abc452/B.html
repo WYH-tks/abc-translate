@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B | AtCoder Beginner Contest 452 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc452/translate">本场首页</a>
+      <h1>AtCoder Beginner Contest 452</h1>
+      <nav><a class="task-tab " href="/abc/abc452/translate/A.html"><span>A</span><strong>A - 五节句</strong></a>
+<a class="task-tab active" href="/abc/abc452/translate/B.html"><span>B</span><strong>B - 绘制边框</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/C.html"><span>C</span><strong>C - 鱼骨</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/D.html"><span>D</span><strong>D - 非子序列子串</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/E.html"><span>E</span><strong>E - 你会喜欢 Sigma 问题</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/F.html"><span>F</span><strong>F - 区间逆序对计数</strong></a>
+<a class="task-tab " href="/abc/abc452/translate/G.html"><span>G</span><strong>G - 221 子串</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>B - 绘制边框</h1>
+<p>英文标题：<code>B - Draw Frame</code></p>
+<p>分值：200 points</p>
+<h2>问题陈述</h2>
+<p>有一个 $H$ 行 $W$ 列的网格。<br>高桥将把这个网格的每个单元格涂成黑色或白色。</p>
+<p>他将网格边界上的所有单元格涂成黑色，其他所有单元格涂成白色。<br>输出他涂色后的网格。</p>
+<p>更正式地描述：</p>
+<p>有一个 $H\times W$ 的网格。</p>
+<p>我们将从上数第 $i$ 行（$1\le i\le H$）、从左数第 $j$ 列（$1\le j\le W$）的单元格称为单元格 $(i,j)$。</p>
+<p>当且仅当 $|i-k|+|j-l|=1$ 时，单元格 $(i,j)\ (1\le i\le H,1\le j\le W)$ 和单元格 $(k,l)\ (1\le k\le H,1\le l\le W)$ 被称为边相邻。</p>
+<p>当且仅当与单元格 $(i,j)$ 边相邻的单元格数量不超过 $3$ 时，单元格 $(i,j)$ 被称为在边界上。</p>
+<p>找出满足以下条件的 $H$ 个字符串 $S _ 1,S _ 2,\ldots,S _ H$。</p>
+<ul>
+<li>$S _ i$ 是一个长度为 $W$ 的字符串，并且如果单元格 $(i,j)$ 在边界上，则 $S _ i$ 的第 $j$ 个字符是 <code>#</code>，否则是 <code>.</code>。</li>
+</ul>
+<h2>约束条件</h2>
+<ul>
+<li>$3\le H\le10$</li>
+<li>$3\le W\le10$</li>
+<li>所有输入值都是整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<pre><code>
+H W
+</code></pre>
+<h2>输出</h2>
+<p>输出 $H$ 行，每行是一个长度为 $W$ 的字符串。<br>第 $i$ 行（$1\le i\le H$）的第 $j$ 个字符（$1\le j\le W$）应该是 <code>#</code>，如果单元格 $(i,j)$ 被涂成黑色；如果是白色，则是 <code>.</code>。</p>
+<h2>样例 1</h2>
+<h3>样例输入 1</h3>
+<pre><code>
+4 5
+</code></pre>
+<h3>样例输出 1</h3>
+<pre><code>
+#####
+#...#
+#...#
+#####
+</code></pre>
+<p>例如，单元格 $(1,1)$ 在边界上。<br>这是因为与单元格 $(1,1)$ 边相邻的单元格只有两个：单元格 $(1,2)$ 和 $(2,1)$。<br>因此，单元格 $(1,1)$ 被涂成黑色，所以第一行的第一个字符应该是 <code>#</code>。</p>
+<p>相反，例如，单元格 $(3,4)$ 不在边界上。<br>这是因为与单元格 $(3,4)$ 边相邻的单元格有四个：单元格 $(2,4)$、$(3,3)$、$(3,5)$ 和 $(4,4)$。<br>因此，单元格 $(3,4)$ 被涂成白色，所以第三行的第四个字符应该是 <code>.</code>。</p>
+<h2>样例 2</h2>
+<h3>样例输入 2</h3>
+<pre><code>
+5 6
+</code></pre>
+<h3>样例输出 2</h3>
+<pre><code>
+######
+#....#
+#....#
+#....#
+######
+</code></pre>
+    </article>
+  </main>
+</body>
+</html>

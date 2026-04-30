@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D | Keysight Technologies Programming Contest (AtCoder Beginner Contest 454) 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-left-reader">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc454/translate">本场首页</a>
+      <h1>Keysight Technologies Programming Contest (AtCoder Beginner Contest 454)</h1>
+      <nav><a class="task-tab " href="/abc/abc454/translate/A.html"><span>A</span><strong>A - 闭区间</strong></a>
+<a class="task-tab " href="/abc/abc454/translate/B.html"><span>B</span><strong>B - 映射</strong></a>
+<a class="task-tab " href="/abc/abc454/translate/C.html"><span>C</span><strong>C - 稻草百万富翁</strong></a>
+<a class="task-tab active" href="/abc/abc454/translate/D.html"><span>D</span><strong>D - (xx)</strong></a>
+<a class="task-tab " href="/abc/abc454/translate/E.html"><span>E</span><strong>E - LRUD Moving</strong></a>
+<a class="task-tab " href="/abc/abc454/translate/F.html"><span>F</span><strong>F - 使其成为回文 2</strong></a>
+<a class="task-tab " href="/abc/abc454/translate/G.html"><span>G</span><strong>G - 子树中的众数</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>D - (xx)</h1>
+<p>英文标题：<code>D - (xx)</code></p>
+<p>分值：<code>425</code></p>
+<h2>问题陈述</h2>
+<p>给定一个只由 <code>(</code>、<code>x</code>、<code>)</code> 组成的字符串 $A$。</p>
+<p>你可以对 $A$ 执行任意次、任意顺序的如下两种操作：</p>
+<ul>
+<li>选择 $A$ 中出现的一处子串 <code>&quot;(xx)&quot;</code>，将其替换为 <code>&quot;xx&quot;</code></li>
+<li>选择 $A$ 中出现的一处子串 <code>&quot;xx&quot;</code>，将其替换为 <code>&quot;(xx)&quot;</code></li>
+</ul>
+<p>再给定一个只由 <code>(</code>、<code>x</code>、<code>)</code> 组成的字符串 $B$。判断是否能通过上述操作将 $A$ 变成 $B$。</p>
+<p>共有 $T$ 组测试数据，请对每组数据求解。</p>
+<h3>子串的定义</h3>
+<p>字符串 $S$ 的子串是指通过从 $S$ 的开头删去若干字符、并从结尾删去若干字符后得到的字符串。</p>
+<p>例如，$ab$ 是 $abc$ 的子串，但 $ac$ 不是。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \le T \le 3 \times 10^5$</li>
+<li>$A$ 和 $B$ 都是长度在 $1$ 到 $2 \times 10^6$ 之间的字符串</li>
+<li>$A$ 和 $B$ 仅由 <code>(</code>、<code>x</code>、<code>)</code> 组成</li>
+<li>所有测试数据中，$|A| + |B|$ 的总和不超过 $2 \times 10^6$</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按如下格式给出：</p>
+<pre><code>
+T
+case_1
+case_2
+...
+case_T
+</code></pre>
+<p>其中每组测试数据的格式为：</p>
+<pre><code>
+A
+B
+</code></pre>
+<h2>输出</h2>
+<p>输出 $T$ 行。</p>
+<p>对于每组测试数据：</p>
+<ul>
+<li>若可以把 $A$ 变成 $B$，输出 $Yes$</li>
+<li>否则输出 $No$</li>
+</ul>
+<h2>样例 1</h2>
+<h3>输入</h3>
+<pre><code>
+6
+(xx)x
+x(xx)
+(x)x
+(xx)
+)x()x(
+)x()x(
+x
+(x)
+(((((xx)))))x
+x((((((((((xx))))))))))
+((xx)xx)xx
+(x((xx))x)(xx)
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+Yes
+No
+Yes
+No
+Yes
+Yes
+</code></pre>
+<p>在第一组测试数据中，可以这样操作：</p>
+<ul>
+<li>把第 $1$ 到第 $4$ 个字符 <code>&quot;(xx)&quot;</code> 替换为 <code>&quot;xx&quot;</code>，此时 $A$ 变为 <code>&quot;xxx&quot;</code></li>
+<li>再把第 $2$ 到第 $3$ 个字符 <code>&quot;xx&quot;</code> 替换为 <code>&quot;(xx)&quot;</code>，此时 $A$ 变为 <code>&quot;x(xx)&quot;</code></li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

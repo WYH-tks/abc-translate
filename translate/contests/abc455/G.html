@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G | Ｓｋｙ Inc, Programming Contest 2026 (AtCoder Beginner Contest 455) 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc455/translate">本场首页</a>
+      <h1>Ｓｋｙ Inc, Programming Contest 2026 (AtCoder Beginner Contest 455)</h1>
+      <nav><a class="task-tab " href="/abc/abc455/translate/A.html"><span>A</span><strong>A - 455</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/B.html"><span>B</span><strong>B - 螺旋星系</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/C.html"><span>C</span><strong>C - 消失</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/D.html"><span>D</span><strong>D - 卡片堆查询</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/E.html"><span>E</span><strong>E - 不平衡的 ABC 子串</strong></a>
+<a class="task-tab " href="/abc/abc455/translate/F.html"><span>F</span><strong>F - 合并史莱姆 2</strong></a>
+<a class="task-tab active" href="/abc/abc455/translate/G.html"><span>G</span><strong>G - 平衡子数组</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>G - 平衡子数组</h1>
+<p>英文标题：<code>G - Balanced Subarrays</code></p>
+<p>分值：<code>625 points</code></p>
+<h2>问题陈述</h2>
+<p>给定一个由 $N$ 个正整数组成的序列 $A$。</p>
+<p>在 $A$ 的所有 $\frac{N(N+1)}{2}$ 个非空（连续）子数组中，我们称序列 $X$ 为**平衡序列**当且仅当满足以下条件：</p>
+<ul>
+<li>$X$ 中出现的每个整数在 $X$ 中出现次数相同。</li>
+</ul>
+<p>对于每个 $k=1,2,\dots,K$，请找出以下两个值：</p>
+<p>1. 每个整数恰好出现 $B_k$ 次的平衡序列的数量。<br>2. 恰好有 $B_k$ 个不同整数出现的平衡序列的数量。</p>
+<p>即使两个子数组作为序列完全相同，只要它们在 $A$ 中的位置不同，就视为不同的子数组。</p>
+<p>每个输入文件包含 $T$ 个测试用例。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq T \leq 2 \times 10^5$</li>
+<li>$1 \leq N \leq 2 \times 10^5$</li>
+<li>$1 \leq K \leq \min(N,10)$</li>
+<li>$1 \leq A_i \leq N$</li>
+<li>$1 \leq B_k \leq N$</li>
+<li>$B_1,B_2,\dots,B_K$ 互不相同</li>
+<li>所有测试用例的 $N$ 之和不超过 $2 \times 10^5$</li>
+<li>所有输入值均为整数</li>
+</ul>
+<h2>输入</h2>
+<p>输入格式如下：</p>
+<div class="math-format"><div class="math-format-line">\(T\)</div>
+<div class="math-format-line">\(case₁\)</div>
+<div class="math-format-line">\(case₂\)</div>
+<div class="math-format-line">\(⋮\)</div>
+<div class="math-format-line">\(case_T\)</div></div>
+<p>每个测试用例格式如下：</p>
+<div class="math-format"><div class="math-format-line">\(N\quad K\)</div>
+<div class="math-format-line">\(A₁\quad A₂\quad ...\quad A_N\)</div>
+<div class="math-format-line">\(B₁\quad B₂\quad ...\quad B_K\)</div></div>
+<h2>输出</h2>
+<p>输出格式如下：</p>
+<div class="math-format"><div class="math-format-line">\(case₁\)</div>
+<div class="math-format-line">\(case₂\)</div>
+<div class="math-format-line">\(⋮\)</div>
+<div class="math-format-line">\(case_T\)</div></div>
+<p>对于每个测试用例，设 $c_{k,1}$ 表示每个整数恰好出现 $B_k$ 次的平衡序列数量，$c_{k,2}$ 表示恰好有 $B_k$ 个不同整数出现的平衡序列数量，按以下格式输出：</p>
+<div class="math-format"><div class="math-format-line">\(c_{1,1}\quad c_{1,2}\)</div>
+<div class="math-format-line">\(c_{2,1}\quad c_{2,2}\)</div>
+<div class="math-format-line">\(⋮\)</div>
+<div class="math-format-line">\(c_{K,1}\quad c_{K,2}\)</div></div>
+<h2>样例输入 1</h2>
+<pre><code>
+3
+4 2
+1 2 1 2
+2 1
+1 1
+1
+1
+7 7
+1 5 5 1 5 1 2
+1 2 3 4 5 6 7
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+1 4
+7 4
+1 1
+13 8
+3 8
+1 1
+0 0
+0 0
+0 0
+0 0
+</code></pre>
+<p>对于第一个测试用例，满足条件的子数组（$l$,$r$）对共有 8 个：(1,1), (1,2), (1,4), (2,2), (2,3), (3,3), (3,4), (4,4)。</p>
+<p>其中每个整数恰好出现 2 次的子数组是 (1,4)，共 1 个；恰好有 2 个不同整数出现的子数组是 (1,2), (1,4), (2,3), (3,4)，共 4 个。</p>
+<p>因此对于 $k=1$，输出 <code>1 4</code>。</p>
+<p>每个整数恰好出现 1 次的子数组是 (1,1), (1,2), (2,2), (2,3), (3,3), (3,4), (4,4)，共 7 个；恰好有 1 个不同整数出现的子数组是 (1,1), (2,2), (3,3), (4,4)，共 4 个。</p>
+<p>因此对于 $k=2$，输出 <code>7 4</code>。</p>
+    </article>
+  </main>
+</body>
+</html>

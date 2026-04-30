@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ｓｋｙ Inc, Programming Contest 2026 (AtCoder Beginner Contest 455) 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <style>.task-panel{display:none}.task-panel.active{display:block}</style>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script>
+    (() => {
+    const bindTranslateReader = () => {
+      const tabs = Array.from(document.querySelectorAll('[data-task]'));
+      const panels = Array.from(document.querySelectorAll('[data-task-panel]'));
+      const current = document.querySelector('[data-current-task]');
+      function showTask(label) {
+        tabs.forEach(tab => {
+          const isActive = tab.dataset.task === label;
+          tab.classList.toggle('active', isActive);
+          tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        panels.forEach(panel => panel.classList.toggle('active', panel.dataset.taskPanel === label));
+        if (current) current.textContent = label;
+        if (window.MathJax?.typesetPromise) {
+          window.MathJax.typesetPromise();
+        }
+      }
+      tabs.forEach(tab => tab.addEventListener('click', () => showTask(tab.dataset.task)));
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindTranslateReader);
+    } else {
+      bindTranslateReader();
+    }
+    })();
+  </script>
+</head>
+<body>
+  <main class="reader-shell">
+    <header class="reader-head">
+      <div>
+        <a class="back-link" href="/abc/translate/">最新翻译</a>
+        <p class="reader-kicker">ABC 455 题面翻译</p>
+        <h1>Ｓｋｙ Inc, Programming Contest 2026 (AtCoder Beginner Contest 455)</h1>
+      </div>
+      <div class="current-pill">当前题目 <strong data-current-task>A</strong></div>
+    </header>
+    <div class="reader-grid">
+      <aside class="task-rail">
+        <nav aria-label="题目切换"><button class="task-switch active" type="button" data-task="A" aria-controls="task-panel-A" aria-selected="true"><span class="switch-letter">A</span><span class="switch-title">A - 455</span></button>
+<button class="task-switch " type="button" data-task="B" aria-controls="task-panel-B" aria-selected="false"><span class="switch-letter">B</span><span class="switch-title">B - 螺旋星系</span></button>
+<button class="task-switch " type="button" data-task="C" aria-controls="task-panel-C" aria-selected="false"><span class="switch-letter">C</span><span class="switch-title">C - 消失</span></button>
+<button class="task-switch " type="button" data-task="D" aria-controls="task-panel-D" aria-selected="false"><span class="switch-letter">D</span><span class="switch-title">D - 卡片堆查询</span></button>
+<button class="task-switch " type="button" data-task="E" aria-controls="task-panel-E" aria-selected="false"><span class="switch-letter">E</span><span class="switch-title">E - 不平衡的 ABC 子串</span></button>
+<button class="task-switch " type="button" data-task="F" aria-controls="task-panel-F" aria-selected="false"><span class="switch-letter">F</span><span class="switch-title">F - 合并史莱姆 2</span></button>
+<button class="task-switch " type="button" data-task="G" aria-controls="task-panel-G" aria-selected="false"><span class="switch-letter">G</span><span class="switch-title">G - 平衡子数组</span></button></nav>
+      </aside>
+      <article class="reader-card">
+        <section class="task-panel active" id="task-panel-A" data-task-panel="A"><h1>A - 455</h1>
+<p>英文标题：<code>A - 455</code></p>
+<p>分值：<code>100 points</code></p>
+<h2>问题陈述</h2>
+<p>给定整数 $A$, $B$, $C$。如果 $A \neq B$ 且 $B = C$，输出 <code>Yes</code>；否则输出 <code>No</code>。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq A, B, C \leq 9$</li>
+<li>所有输入值均为整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<pre><code>
+A B C
+</code></pre>
+<h2>输出</h2>
+<p>根据问题描述中的指令输出 <code>Yes</code> 或 <code>No</code>。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+4 5 5
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+Yes
+</code></pre>
+<p>因为 $4 \neq 5$ 且 $5 = 5$，所以输出 <code>Yes</code>。</p>
+<h2>样例输入 2</h2>
+<pre><code>
+1 3 7
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+No
+</code></pre>
+<p>虽然 $1 \neq 3$，但 $3 \neq 7$，所以输出 <code>No</code>。</p>
+<h2>样例输入 3</h2>
+<pre><code>
+6 6 6
+</code></pre>
+<h2>样例输出 3</h2>
+<pre><code>
+No
+</code></pre></section>
+<section class="task-panel " id="task-panel-B" data-task-panel="B"><h1>B - 螺旋星系</h1>
+<p>英文标题：<code>B - Spiral Galaxy</code></p>
+<p>分值：<code>200 points</code></p>
+<h2>问题陈述</h2>
+<p>有一个 $H$ 行 $W$ 列的网格。从上往下数第 $i$ 行、从左往右数第 $j$ 列的格子记作 $(i,j)$。</p>
+<p>每个格子被涂成白色或黑色。网格信息由 $H$ 个长度为 $W$ 的字符串 $S_1, S_2, \ldots, S_H$ 给出：如果 $S_i$ 的第 $j$ 个字符是 <code>.</code>，则格子 $(i,j)$ 是白色；如果是 <code>#</code>，则是黑色。</p>
+<p>请找出网格中满足点对称着色的矩形区域数量。</p>
+<p>更正式地说，请找出满足以下所有条件的整数元组 $(h_1, h_2, w_1, w_2)$ 的数量：</p>
+<ul>
+<li>$1 \leq h_1 \leq h_2 \leq H$</li>
+<li>$1 \leq w_1 \leq w_2 \leq W$</li>
+<li>对于所有满足 $h_1 \leq i \leq h_2$ 和 $w_1 \leq j \leq w_2$ 的整数 $i,j$，格子 $(i,j)$ 和格子 $(h_1 + h_2 - i, w_1 + w_2 - j)$ 的颜色相同。</li>
+</ul>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq H, W \leq 10$</li>
+<li>$H$ 和 $W$ 是整数</li>
+<li>$S_i$ 是由 <code>.</code> 和 <code>#</code> 组成的长度为 $W$ 的字符串</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(H\quad W\)</div>
+<div class="math-format-line">\(S_1\)</div>
+<div class="math-format-line">\(S_2\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(S_H\)</div></div>
+<h2>输出</h2>
+<p>输出答案。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+3 2
+.#
+#.
+##
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+10
+</code></pre>
+<p>如上图所示，答案是 10。</p>
+<h2>样例输入 2</h2>
+<pre><code>
+4 5
+.#.#.
+####.
+##..#
+....#
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+54
+</code></pre></section>
+<section class="task-panel " id="task-panel-C" data-task-panel="C"><h1>C - 消失</h1>
+<p>英文标题：<code>C - Vanish</code></p>
+<p>分值：<code>300 分</code></p>
+<h2>问题陈述</h2>
+<p>给定一个整数序列 $A = (A_1, A_2, \ldots, A_N)$。</p>
+<p>在恰好执行 $K$ 次以下操作后，求 $A$ 中所有元素的最小可能和。</p>
+<ul>
+<li>选择一个整数 $x$。对于所有满足 $A_i = x$ 的 $i$，将 $A_i$ 的值替换为 $0$。</li>
+</ul>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq K \leq N \leq 3 \times 10^5$</li>
+<li>$1 \leq A_i \leq 10^9$</li>
+<li>所有输入值均为整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\quad K\)</div>
+<div class="math-format-line">\(A_1\quad A_2\quad \ldots\quad A_N\)</div></div>
+<h2>输出</h2>
+<p>输出答案。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+6 2
+7 2 7 2 2 9
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+6
+</code></pre>
+<p>初始时，$A = (7, 2, 7, 2, 2, 9)$。</p>
+<p>执行操作选择 $x = 9$ 后，$A = (7, 2, 7, 2, 2, 0)$。</p>
+<p>接着执行操作选择 $x = 7$ 后，$A = (0, 2, 0, 2, 2, 0)$。</p>
+<p>此时 $A$ 中所有元素的和为 $0 + 2 + 0 + 2 + 2 + 0 = 6$。</p>
+<h2>样例输入 2</h2>
+<pre><code>
+8 6
+1 2 3 4 1 2 3 4
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+0
+</code></pre>
+<h2>样例输入 3</h2>
+<pre><code>
+10 2
+3 3 4 1 1 3 3 1 5 1
+</code></pre>
+<h2>样例输出 3</h2>
+<pre><code>
+8
+</code></pre></section>
+<section class="task-panel " id="task-panel-D" data-task-panel="D"><h1>D - 卡片堆查询</h1>
+<p>英文标题：<code>D - Card Pile Query</code></p>
+<p>分值：<code>400 分</code></p>
+<h2>问题陈述</h2>
+<p>有 $N$ 张卡片和 $N$ 堆卡片。卡片和堆的编号均为 $1, 2, \ldots, N$。初始时，第 $i$ 堆仅包含卡片 $i$。</p>
+<p>按顺序对每个 $i = 1, 2, \ldots, Q$ 执行以下操作：</p>
+<ul>
+<li>将卡片 $C_i$ 及其上方所有卡片（保持原有顺序）移动到卡片 $P_i$ 的顶部。保证在执行操作前，卡片 $C_i$ 和 $P_i$ 位于不同的堆中，且卡片 $P_i$ 位于某个堆的顶部。</li>
+</ul>
+<p>在所有操作完成后，求每堆中卡片的数量。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq N, Q \leq 3 \times 10^5$</li>
+<li>$1 \leq C_i, P_i \leq N$</li>
+<li>按顺序执行操作时，每次操作前卡片 $C_i$ 和 $P_i$ 位于不同的堆中</li>
+<li>按顺序执行操作时，每次操作前卡片 $P_i$ 位于某个堆的顶部</li>
+<li>所有输入值均为整数</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\quad Q\)</div>
+<div class="math-format-line">\(C_1\quad P_1\)</div>
+<div class="math-format-line">\(C_2\quad P_2\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(C_Q\quad P_Q\)</div></div>
+<h2>输出</h2>
+<p>设 $A_i$ 为最终第 $i$ 堆中的卡片数量。按顺序输出 $A_1, A_2, \ldots, A_N$，用空格分隔。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+5 4
+1 3
+4 5
+1 4
+4 2
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+0 3 1 0 1
+</code></pre>
+<p>操作过程如下图所示。</p>
+<h2>样例输入 2</h2>
+<pre><code>
+7 8
+3 1
+5 4
+2 5
+5 7
+2 3
+6 2
+3 4
+5 1
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+2 0 0 4 0 0 1
+</code></pre></section>
+<section class="task-panel " id="task-panel-E" data-task-panel="E"><h1>E - 不平衡的 ABC 子串</h1>
+<p>英文标题：<code>E - Unbalanced ABC Substrings</code></p>
+<p>分值：<code>450 分</code></p>
+<h2>问题陈述</h2>
+<p>给定一个由字符 A、B 和 C 组成的字符串 $S$。</p>
+<p>$S$ 共有 $\frac{N(N+1)}{2}$ 个非空子串。请统计其中满足以下条件的子串数量：</p>
+<ul>
+<li>子串中 A、B 和 C 的出现次数互不相同。</li>
+</ul>
+<p>即使两个子串内容相同，只要它们在 $S$ 中的位置不同，就视为不同的子串。</p>
+<p>**什么是子串？**<br>$S$ 的子串是指通过从 $S$ 的开头删除零个或多个字符，以及从 $S$ 的末尾删除零个或多个字符得到的字符串。<br>例如，AB 是 ABC 的子串，但 AC 不是 ABC 的子串。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq N \leq 2 \times 10^5$</li>
+<li>$|S| = N$</li>
+<li>$N$ 是整数</li>
+<li>$S$ 仅由字符 A、B 和 C 组成</li>
+</ul>
+<h2>输入</h2>
+<p>输入通过标准输入给出，格式如下：</p>
+<pre><code>
+N
+S
+</code></pre>
+<h2>输出</h2>
+<p>输出一行答案。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+6
+AABBCC
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+4
+</code></pre>
+<p>**解释**：<br>从 $S$ 开头删除 0 个字符，末尾删除 3 个字符得到子串 AAB，满足条件。<br>从 $S$ 开头删除 1 个字符，末尾删除 2 个字符得到子串 ABB，满足条件。<br>从 $S$ 开头删除 2 个字符，末尾删除 1 个字符得到子串 BBC，满足条件。<br>从 $S$ 开头删除 3 个字符，末尾删除 0 个字符得到子串 BCC，满足条件。<br>其他子串均不满足条件。</p>
+<h2>样例输入 2</h2>
+<pre><code>
+6
+ABCABC
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+0
+</code></pre>
+<p>**解释**：<br>没有满足条件的子串。</p>
+<h2>样例输入 3</h2>
+<pre><code>
+10
+ACABCAABAB
+</code></pre>
+<h2>样例输出 3</h2>
+<pre><code>
+17
+</code></pre></section>
+<section class="task-panel " id="task-panel-F" data-task-panel="F"><h1>F - 合并史莱姆 2</h1>
+<p>英文标题：<code>F - Merge Slimes 2</code></p>
+<p>分值：<code>525 points</code></p>
+<h2>问题陈述</h2>
+<p>有一个初始全为 $0$ 的长度为 $N$ 的非负整数序列 $A$。按顺序处理 $Q$ 个查询。</p>
+<p>对于第 $q$ 个查询，给定满足 $1 \leq l_q \leq r_q \leq N$ 的整数 $l_q, r_q$ 和一个正整数 $a_q$。按顺序执行以下操作：</p>
+<p>1. 将 $a_q$ 加到 $A_{l_q}, A_{l_q+1}, \dots, A_{r_q}$ 的每个元素上。<br>2. 令 $M = r_q - l_q + 1$，$B = (B_1, B_2, \dots, B_M) = (A_{l_q}, A_{l_q+1}, \dots, A_{r_q})$，求解以下问题：</p>
+<p>有 $M$ 个编号为 $1,2,\dots,M$ 的史莱姆，其中第 $m$ 个史莱姆的重量为 $B_m$。</p>
+<p>重复进行 $M-1$ 次选择两个史莱姆合并的操作。</p>
+<p>当重量为 $x$ 和 $y$ 的史莱姆合并时，会产生一个重量为 $x+y$ 的史莱姆，原来的两个史莱姆消失，并产生 $x \times y$ 的代价。</p>
+<p>求所有 $M-1$ 次操作的最小总代价，结果对 $998244353$ 取模。</p>
+<p>注意每个查询中对 $A$ 的修改会影响到后续查询。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq N \leq 10^5$</li>
+<li>$1 \leq Q \leq 10^5$</li>
+<li>$1 \leq l_q \leq r_q \leq N$</li>
+<li>$1 \leq a_q \leq 10^9$</li>
+<li>所有输入值均为整数</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\quad Q\)</div>
+<div class="math-format-line">\(l_1\quad r_1\quad a_1\)</div>
+<div class="math-format-line">\(l_2\quad r_2\quad a_2\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(l_Q\quad r_Q\quad a_Q\)</div></div>
+<h2>输出</h2>
+<p>输出共 $Q$ 行。第 $q$ 行应包含第 $q$ 个查询的答案。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+5 4
+1 3 22
+3 4 13
+5 5 455
+1 5 1000000000
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+1452
+455
+0
+21421644
+</code></pre>
+<p>第一个查询后，$A = (22,22,22,0,0)$ 且 $B = (22,22,22)$。首先合并第一个和第三个史莱姆产生 $22 \times 22 = 484$ 的代价，然后合并剩下的两个史莱姆产生 $22 \times 44 = 968$ 的代价，总代价为 $484 + 968 = 1452$。这是可能的最小总代价。</p>
+<p>第二个查询后，$A = (22,22,35,13,0)$ 且 $B = (35,13)$。答案为 $35 \times 13 = 455$。</p></section>
+<section class="task-panel " id="task-panel-G" data-task-panel="G"><h1>G - 平衡子数组</h1>
+<p>英文标题：<code>G - Balanced Subarrays</code></p>
+<p>分值：<code>625 points</code></p>
+<h2>问题陈述</h2>
+<p>给定一个由 $N$ 个正整数组成的序列 $A$。</p>
+<p>在 $A$ 的所有 $\frac{N(N+1)}{2}$ 个非空（连续）子数组中，我们称序列 $X$ 为**平衡序列**当且仅当满足以下条件：</p>
+<ul>
+<li>$X$ 中出现的每个整数在 $X$ 中出现次数相同。</li>
+</ul>
+<p>对于每个 $k=1,2,\dots,K$，请找出以下两个值：</p>
+<p>1. 每个整数恰好出现 $B_k$ 次的平衡序列的数量。<br>2. 恰好有 $B_k$ 个不同整数出现的平衡序列的数量。</p>
+<p>即使两个子数组作为序列完全相同，只要它们在 $A$ 中的位置不同，就视为不同的子数组。</p>
+<p>每个输入文件包含 $T$ 个测试用例。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq T \leq 2 \times 10^5$</li>
+<li>$1 \leq N \leq 2 \times 10^5$</li>
+<li>$1 \leq K \leq \min(N,10)$</li>
+<li>$1 \leq A_i \leq N$</li>
+<li>$1 \leq B_k \leq N$</li>
+<li>$B_1,B_2,\dots,B_K$ 互不相同</li>
+<li>所有测试用例的 $N$ 之和不超过 $2 \times 10^5$</li>
+<li>所有输入值均为整数</li>
+</ul>
+<h2>输入</h2>
+<p>输入格式如下：</p>
+<div class="math-format"><div class="math-format-line">\(T\)</div>
+<div class="math-format-line">\(case₁\)</div>
+<div class="math-format-line">\(case₂\)</div>
+<div class="math-format-line">\(⋮\)</div>
+<div class="math-format-line">\(case_T\)</div></div>
+<p>每个测试用例格式如下：</p>
+<div class="math-format"><div class="math-format-line">\(N\quad K\)</div>
+<div class="math-format-line">\(A₁\quad A₂\quad ...\quad A_N\)</div>
+<div class="math-format-line">\(B₁\quad B₂\quad ...\quad B_K\)</div></div>
+<h2>输出</h2>
+<p>输出格式如下：</p>
+<div class="math-format"><div class="math-format-line">\(case₁\)</div>
+<div class="math-format-line">\(case₂\)</div>
+<div class="math-format-line">\(⋮\)</div>
+<div class="math-format-line">\(case_T\)</div></div>
+<p>对于每个测试用例，设 $c_{k,1}$ 表示每个整数恰好出现 $B_k$ 次的平衡序列数量，$c_{k,2}$ 表示恰好有 $B_k$ 个不同整数出现的平衡序列数量，按以下格式输出：</p>
+<div class="math-format"><div class="math-format-line">\(c_{1,1}\quad c_{1,2}\)</div>
+<div class="math-format-line">\(c_{2,1}\quad c_{2,2}\)</div>
+<div class="math-format-line">\(⋮\)</div>
+<div class="math-format-line">\(c_{K,1}\quad c_{K,2}\)</div></div>
+<h2>样例输入 1</h2>
+<pre><code>
+3
+4 2
+1 2 1 2
+2 1
+1 1
+1
+1
+7 7
+1 5 5 1 5 1 2
+1 2 3 4 5 6 7
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+1 4
+7 4
+1 1
+13 8
+3 8
+1 1
+0 0
+0 0
+0 0
+0 0
+</code></pre>
+<p>对于第一个测试用例，满足条件的子数组（$l$,$r$）对共有 8 个：(1,1), (1,2), (1,4), (2,2), (2,3), (3,3), (3,4), (4,4)。</p>
+<p>其中每个整数恰好出现 2 次的子数组是 (1,4)，共 1 个；恰好有 2 个不同整数出现的子数组是 (1,2), (1,4), (2,3), (3,4)，共 4 个。</p>
+<p>因此对于 $k=1$，输出 <code>1 4</code>。</p>
+<p>每个整数恰好出现 1 次的子数组是 (1,1), (1,2), (2,2), (2,3), (3,3), (3,4), (4,4)，共 7 个；恰好有 1 个不同整数出现的子数组是 (1,1), (2,2), (3,3), (4,4)，共 4 个。</p>
+<p>因此对于 $k=2$，输出 <code>7 4</code>。</p></section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

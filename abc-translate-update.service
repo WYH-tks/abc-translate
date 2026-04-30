@@ -1,0 +1,13 @@
+[Unit]
+Description=Generate AtCoder ABC statement translations
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/oi/abc
+EnvironmentFile=-/home/ubuntu/oi/abc/translate/siliconflow.env
+ExecStart=/home/ubuntu/oi/abc/.venv/bin/python /home/ubuntu/oi/abc/translate/update_translate.py
+StandardOutput=journal
+StandardError=journal

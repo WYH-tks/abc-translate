@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E | Keysight Technologies Programming Contest (AtCoder Beginner Contest 454) 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-left-reader">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc454/translate">本场首页</a>
+      <h1>Keysight Technologies Programming Contest (AtCoder Beginner Contest 454)</h1>
+      <nav><a class="task-tab " href="/abc/abc454/translate/A.html"><span>A</span><strong>A - 闭区间</strong></a>
+<a class="task-tab " href="/abc/abc454/translate/B.html"><span>B</span><strong>B - 映射</strong></a>
+<a class="task-tab " href="/abc/abc454/translate/C.html"><span>C</span><strong>C - 稻草百万富翁</strong></a>
+<a class="task-tab " href="/abc/abc454/translate/D.html"><span>D</span><strong>D - (xx)</strong></a>
+<a class="task-tab active" href="/abc/abc454/translate/E.html"><span>E</span><strong>E - LRUD Moving</strong></a>
+<a class="task-tab " href="/abc/abc454/translate/F.html"><span>F</span><strong>F - 使其成为回文 2</strong></a>
+<a class="task-tab " href="/abc/abc454/translate/G.html"><span>G</span><strong>G - 子树中的众数</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>E - LRUD Moving</h1>
+<p>英文标题：<code>E - LRUD Moving</code></p>
+<p>分值：<code>450</code></p>
+<h2>问题陈述</h2>
+<p>给定正整数 $N$、$A$、$B$，并保证 $1 \le A, B \le N$。</p>
+<p>有一个 $N \times N$ 的网格。第 $i$ 行第 $j$ 列的格子记为 $(i, j)$。起初棋子位于 $(1, 1)$。</p>
+<p>你需要恰好进行 $N^2 - 2$ 次移动，每次把棋子移动到上下左右相邻的格子之一，使得：</p>
+<ul>
+<li>最终到达 $(N, N)$</li>
+<li>恰好访问除 $(A, B)$ 之外的每一个格子</li>
+<li>不能重复访问任何格子</li>
+<li>也不能在中途再次访问 $(1, 1)$ 或 $(N, N)$</li>
+</ul>
+<p>判断是否存在这样的移动序列；若存在，输出任意一个可行解。</p>
+<p>共有 $T$ 组测试数据，请逐组求解。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \le T \le 5000$</li>
+<li>$2 \le N \le 10^3$</li>
+<li>$1 \le A, B \le N$</li>
+<li>$(A, B) \ne (1, 1)$</li>
+<li>$(A, B) \ne (N, N)$</li>
+<li>所有测试数据中，$N^2$ 之和不超过 $10^6$</li>
+<li>所有输入值均为整数</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按如下格式给出：</p>
+<pre><code>
+T
+case_1
+case_2
+...
+case_T
+</code></pre>
+<p>其中每组测试数据的格式为：</p>
+<pre><code>
+N A B
+</code></pre>
+<h2>输出</h2>
+<p>按顺序输出每组测试数据的答案。</p>
+<p>对于每组数据：</p>
+<ul>
+<li>若无解，输出 $No$</li>
+<li>若有解，按如下格式输出：</li>
+</ul>
+<pre><code>
+Yes
+S
+</code></pre>
+<p>这里 $S$ 是长度为 $N^2 - 2$ 的字符串，第 $k$ 个字符 $S_k$ 表示第 $k$ 步的移动方向：</p>
+<ul>
+<li>$L$：从 $(i, j)$ 移动到 $(i, j - 1)$</li>
+<li>$R$：从 $(i, j)$ 移动到 $(i, j + 1)$</li>
+<li>$U$：从 $(i, j)$ 移动到 $(i - 1, j)$</li>
+<li>$D$：从 $(i, j)$ 移动到 $(i + 1, j)$</li>
+</ul>
+<p>如果有多种可行方案，输出任意一种即可。</p>
+<h2>样例 1</h2>
+<h3>输入</h3>
+<pre><code>
+3
+2 1 2
+3 2 2
+4 3 2
+</code></pre>
+<h3>输出</h3>
+<pre><code>
+Yes
+DR
+No
+Yes
+RRRDLLLDDRRURD
+</code></pre>
+<p>对于第一组数据，可以从 $(1, 1)$ 开始：</p>
+<ul>
+<li>向下移动到 $(2, 1)$</li>
+<li>再向右移动到 $(2, 2)$</li>
+</ul>
+<p>这条路径满足题意。</p>
+    </article>
+  </main>
+</body>
+</html>

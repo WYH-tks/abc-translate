@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AtCoder Beginner Contest 451 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <style>.task-panel{display:none}.task-panel.active{display:block}</style>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script>
+    (() => {
+    const bindTranslateReader = () => {
+      const tabs = Array.from(document.querySelectorAll('[data-task]'));
+      const panels = Array.from(document.querySelectorAll('[data-task-panel]'));
+      const current = document.querySelector('[data-current-task]');
+      function showTask(label) {
+        tabs.forEach(tab => {
+          const isActive = tab.dataset.task === label;
+          tab.classList.toggle('active', isActive);
+          tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        panels.forEach(panel => panel.classList.toggle('active', panel.dataset.taskPanel === label));
+        if (current) current.textContent = label;
+        if (window.MathJax?.typesetPromise) {
+          window.MathJax.typesetPromise();
+        }
+      }
+      tabs.forEach(tab => tab.addEventListener('click', () => showTask(tab.dataset.task)));
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindTranslateReader);
+    } else {
+      bindTranslateReader();
+    }
+    })();
+  </script>
+</head>
+<body>
+  <main class="reader-shell">
+    <header class="reader-head">
+      <div>
+        <a class="back-link" href="/abc/translate/">最新翻译</a>
+        <p class="reader-kicker">ABC 451 题面翻译</p>
+        <h1>AtCoder Beginner Contest 451</h1>
+      </div>
+      <div class="current-pill">当前题目 <strong data-current-task>A</strong></div>
+    </header>
+    <div class="reader-grid">
+      <aside class="task-rail">
+        <nav aria-label="题目切换"><button class="task-switch active" type="button" data-task="A" aria-controls="task-panel-A" aria-selected="true"><span class="switch-letter">A</span><span class="switch-title">A - 非法字符串</span></button>
+<button class="task-switch " type="button" data-task="B" aria-controls="task-panel-B" aria-selected="false"><span class="switch-letter">B</span><span class="switch-title">B - 人员变动</span></button>
+<button class="task-switch " type="button" data-task="C" aria-controls="task-panel-C" aria-selected="false"><span class="switch-letter">C</span><span class="switch-title">C - 林下植被</span></button>
+<button class="task-switch " type="button" data-task="D" aria-controls="task-panel-D" aria-selected="false"><span class="switch-letter">D</span><span class="switch-title">D - 拼接2的幂次</span></button>
+<button class="task-switch " type="button" data-task="E" aria-controls="task-panel-E" aria-selected="false"><span class="switch-letter">E</span><span class="switch-title">E - 树距离</span></button>
+<button class="task-switch " type="button" data-task="F" aria-controls="task-panel-F" aria-selected="false"><span class="switch-letter">F</span><span class="switch-title">F - 构造二分图 3</span></button>
+<button class="task-switch " type="button" data-task="G" aria-controls="task-panel-G" aria-selected="false"><span class="switch-letter">G</span><span class="switch-title">G - 最小异或路径</span></button></nav>
+      </aside>
+      <article class="reader-card">
+        <section class="task-panel active" id="task-panel-A" data-task-panel="A"><h1>A - 非法字符串</h1>
+<p>英文标题：<code>A - illegal</code></p>
+<p>分值：<code>100 points</code></p>
+<h2>问题陈述</h2>
+<p>在高桥居住的AtCoder国，有一条奇特的法律：&quot;禁止书写长度为5的倍数的字符串&quot;。</p>
+<p>高桥写了一个字符串 $S$。请判断他是否违反了这条法律。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$S$ 是长度在1到10之间的字符串。</li>
+<li>$S$ 由小写英文字母组成。</li>
+</ul>
+<h2>输入</h2>
+<p>输入通过标准输入给出，格式如下：</p>
+<pre><code>
+S
+</code></pre>
+<h2>输出</h2>
+<p>如果高桥违反了法律，输出 <code>Yes</code>；否则输出 <code>No</code>。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+legal
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+Yes
+</code></pre>
+<p>&quot;legal&quot; 的长度是5。因此高桥违反了法律，所以输出 <code>Yes</code>。</p>
+<h2>样例输入 2</h2>
+<pre><code>
+atcoder
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+No
+</code></pre>
+<p>&quot;atcoder&quot; 的长度是7。因此高桥没有违反法律，所以输出 <code>No</code>。</p>
+<h2>样例输入 3</h2>
+<pre><code>
+illegal
+</code></pre>
+<h2>样例输出 3</h2>
+<pre><code>
+No
+</code></pre></section>
+<section class="task-panel " id="task-panel-B" data-task-panel="B"><h1>B - 人员变动</h1>
+<p>英文标题：<code>B - Personnel Change</code></p>
+<p>分值：<code>200 points</code></p>
+<h2>问题陈述</h2>
+<p>高桥工作的公司有 $N$ 名员工，编号分别为 $1, 2, \dots, N$。公司有 $M$ 个部门，称为部门 $1, 2, \dots, M$。</p>
+<p>员工 $i$ 本学期属于部门 $A_i$，下学期将属于部门 $B_i$。</p>
+<p>对于每个部门 $1, 2, \dots, M$，计算下学期成员数减去本学期成员数的差值。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq N \leq 100$</li>
+<li>$1 \leq M \leq 100$</li>
+<li>$1 \leq A_i \leq M$</li>
+<li>$1 \leq B_i \leq M$</li>
+<li>所有输入值均为整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\quad M\)</div>
+<div class="math-format-line">\(A_1\quad B_1\)</div>
+<div class="math-format-line">\(A_2\quad B_2\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(A_N\quad B_N\)</div></div>
+<h2>输出</h2>
+<p>输出 $M$ 行。第 $j$ 行应包含部门 $j$ 的答案。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+5 4
+1 2
+2 1
+3 1
+2 2
+2 4
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+1
+-1
+-1
+1
+</code></pre>
+<ul>
+<li>部门 $1$：本学期有 $1$ 名员工（编号 $1$）属于该部门；下学期有 $2$ 名员工（编号 $2, 3$）属于该部门。</li>
+<li>部门 $2$：本学期有 $3$ 名员工（编号 $2, 4, 5$）属于该部门；下学期有 $2$ 名员工（编号 $1, 4$）属于该部门。</li>
+<li>部门 $3$：本学期有 $1$ 名员工（编号 $3$）属于该部门；下学期没有员工属于该部门。</li>
+<li>部门 $4$：本学期没有员工属于该部门；下学期有 $1$ 名员工（编号 $5$）属于该部门。</li>
+</ul>
+<h2>样例输入 2</h2>
+<pre><code>
+10 5
+3 2
+3 4
+1 2
+2 2
+4 4
+3 1
+3 4
+4 2
+3 3
+3 2
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+0
+4
+-5
+1
+0
+</code></pre></section>
+<section class="task-panel " id="task-panel-C" data-task-panel="C"><h1>C - 林下植被</h1>
+<p>英文标题：<code>C - Understory</code></p>
+<p>分值：<code>300 points</code></p>
+<h2>问题陈述</h2>
+<p>高桥君正在管理他花园中的树木数量。最初，花园里没有树木。</p>
+<p>按顺序给出 $Q$ 个查询。每个查询是以下两种类型之一。在处理完每个查询后，立即输出当前花园中的树木数量。</p>
+<ul>
+<li><code>1 h</code>：向花园中添加一棵高度为 $h$ 的新树。</li>
+</ul>
+<ul>
+<li><code>2 h</code>：移除花园中所有高度不超过 $h$ 的树。</li>
+</ul>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \le Q \le 3 \times 10^5$</li>
+<li>$1 \le h \le 10^9$</li>
+<li>所有输入值均为整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(Q\)</div>
+<div class="math-format-line">\(query_1\)</div>
+<div class="math-format-line">\(query_2\)</div>
+<div class="math-format-line">\(⋮\)</div>
+<div class="math-format-line">\(query_Q\)</div></div>
+<p>其中，$\text{query}_i$ 表示第 $i$ 个查询，是以下两种类型之一：</p>
+<pre><code>
+1 h
+</code></pre>
+<pre><code>
+2 h
+</code></pre>
+<h2>输出</h2>
+<p>输出 $Q$ 行。</p>
+<p>第 $i$ 行应包含处理完第 $i$ 个查询后花园中的树木数量。</p>
+<h2>样例 1</h2>
+<h3>样例输入 1</h3>
+<pre><code>
+5
+1 5
+1 7
+1 8
+2 7
+1 3
+</code></pre>
+<h3>样例输出 1</h3>
+<pre><code>
+1
+2
+3
+1
+2
+</code></pre>
+<p>树木数量变化如下：</p>
+<ul>
+<li>添加一棵高度为 $5$ 的树。花园中有一棵高度为 $5$ 的树。</li>
+<li>添加一棵高度为 $7$ 的树。花园中有两棵高度为 $5$ 和 $7$ 的树。</li>
+<li>添加一棵高度为 $8$ 的树。花园中有三棵高度为 $5$、$7$ 和 $8$ 的树。</li>
+<li>移除所有高度不超过 $7$ 的树。花园中剩下一棵高度为 $8$ 的树。</li>
+<li>添加一棵高度为 $3$ 的树。花园中有两棵高度为 $8$ 和 $3$ 的树。</li>
+</ul>
+<h2>样例 2</h2>
+<h3>样例输入 2</h3>
+<pre><code>
+12
+2 256601193
+1 85138616
+1 202564041
+2 276477192
+1 55551662
+1 170271057
+2 754166580
+1 854388209
+1 772036624
+2 651124113
+1 301137866
+2 290875185
+</code></pre>
+<h3>样例输出 2</h3>
+<pre><code>
+0
+1
+2
+0
+1
+2
+0
+1
+2
+2
+3
+3
+</code></pre></section>
+<section class="task-panel " id="task-panel-D" data-task-panel="D"><h1>D - 拼接2的幂次</h1>
+<p>英文标题：<code>D - Concat Power of 2</code></p>
+<p>分值：<code>400 分</code></p>
+<h2>问题陈述</h2>
+<p>我们称一个正整数为**好整数**，如果它满足以下条件：</p>
+<ul>
+<li>条件：可以通过选择一个或多个2的幂次（$1, 2, 4, 8, 16, \dots$）（允许重复和重新排序），将它们作为字符串拼接起来，并将结果解释为一个整数而得到。</li>
+</ul>
+<p>请找出第 $N$ 小的好整数。<br>题目保证第 $N$ 小的好整数不超过 $10^9$。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$N$ 是一个正整数。</li>
+<li>第 $N$ 小的好整数不超过 $10^9$。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<pre><code>
+N
+</code></pre>
+<h2>输出</h2>
+<p>输出答案。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+10
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+21
+</code></pre>
+<p>将好整数按升序列出得到：$1, 2, 4, 8, 11, 12, 14, 16, 18, 21, \dots$。</p>
+<h2>样例输入 2</h2>
+<pre><code>
+69
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+328
+</code></pre>
+<h2>样例输入 3</h2>
+<pre><code>
+1099898
+</code></pre>
+<h2>样例输出 3</h2>
+<pre><code>
+819264512
+</code></pre></section>
+<section class="task-panel " id="task-panel-E" data-task-panel="E"><h1>E - 树距离</h1>
+<p>英文标题：<code>E - Tree Distance</code></p>
+<p>分值：<code>475 points</code></p>
+<h2>问题陈述</h2>
+<p>判断是否存在一个带权无向树，满足以下条件：</p>
+<ul>
+<li>对于任意两个整数 $i$ 和 $j$（$1 \le i &lt; j \le N$），顶点 $i$ 和 $j$ 之间的距离为 $A_{i,j}$。</li>
+</ul>
+<p>这里，顶点 $i$ 和 $j$ 之间的距离定义为连接这两个顶点的唯一简单路径上所有边的权重之和。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$2 \le N \le 3000$</li>
+<li>$1 \le A_{i,j} \le 9999$</li>
+<li>所有输入值均为整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\)</div>
+<div class="math-format-line">\(A_{1,2}\quad A_{1,3}\quad \ldots\quad A_{1,N}\)</div>
+<div class="math-format-line">\(A_{2,3}\quad \ldots\quad A_{2,N}\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(A_{N-1,N}\)</div></div>
+<h2>输出</h2>
+<p>如果存在满足条件的树，输出 <code>Yes</code>；否则输出 <code>No</code>。</p>
+<h2>样例 1</h2>
+<h3>样例输入 1</h3>
+<pre><code>
+4
+2 5 4
+3 2
+5
+</code></pre>
+<h3>样例输出 1</h3>
+<pre><code>
+Yes
+</code></pre>
+<p>例如，具有以下边的树满足条件：</p>
+<ul>
+<li>边 $(1, 2)$ 权重为 $2$</li>
+<li>边 $(2, 3)$ 权重为 $3$</li>
+<li>边 $(2, 4)$ 权重为 $2$</li>
+</ul>
+<p>因此输出 <code>Yes</code>。</p>
+<h2>样例 2</h2>
+<h3>样例输入 2</h3>
+<pre><code>
+4
+2 5 4
+3 2
+6
+</code></pre>
+<h3>样例输出 2</h3>
+<pre><code>
+No
+</code></pre>
+<p>不存在满足条件的树，因此输出 <code>No</code>。</p>
+<h2>样例 3</h2>
+<h3>样例输入 3</h3>
+<pre><code>
+10
+1039 1802 3781 231 5828 1944 392 262 1481
+763 2742 1270 4789 905 1431 1301 442
+1979 2033 5552 142 2194 2064 1205
+4012 7531 2121 4173 4043 3184
+6059 2175 161 493 1712
+5694 6220 6090 5231
+2336 2206 1347
+654 1873
+1743
+</code></pre>
+<h3>样例输出 3</h3>
+<pre><code>
+Yes
+</code></pre></section>
+<section class="task-panel " id="task-panel-F" data-task-panel="F"><h1>F - 构造二分图 3</h1>
+<p>英文标题：<code>F - Make Bipartite 3</code></p>
+<p>分值：<code>500 points</code></p>
+<h2>问题陈述</h2>
+<p>有一个无向图 $G$，包含编号为 $1$ 到 $N$ 的 $N$ 个顶点，初始时没有边。</p>
+<p>给出 $Q$ 次查询。在第 $i$ 次查询中，向图 $G$ 中添加一条连接顶点 $u_i$ 和 $v_i$ 的边。</p>
+<p>在处理完每次查询后，立即判断是否可以将 $G$ 的每个顶点染成白色或黑色，使得满足以下条件。如果可能，求出染成黑色的最小顶点数。</p>
+<ul>
+<li>对于每条边，其两个端点的颜色不同。</li>
+</ul>
+<h2>约束条件</h2>
+<ul>
+<li>$2 \le N \le 2 \times 10^5$</li>
+<li>$1 \le Q \le 2 \times 10^5$</li>
+<li>$1 \le u_i \lt v_i \le N$</li>
+<li>$(u_i, v_i) \ne (u_j, v_j) \ (i \ne j)$</li>
+<li>所有输入值均为整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\quad Q\)</div>
+<div class="math-format-line">\(u_1\quad v_1\)</div>
+<div class="math-format-line">\(u_2\quad v_2\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(u_Q\quad v_Q\)</div></div>
+<h2>输出</h2>
+<p>输出 $Q$ 行。</p>
+<p>第 $i$ 行应包含处理完第 $i$ 次查询后图 $G$ 的以下值：</p>
+<ul>
+<li>如果存在有效染色方案，输出染成黑色的最小顶点数。</li>
+<li>如果不存在有效染色方案，输出 $-1$。</li>
+</ul>
+<h2>样例输入 1</h2>
+<pre><code>
+4 4
+1 2
+2 3
+3 4
+1 3
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+1
+1
+2
+-1
+</code></pre>
+<p>在处理完第 1、2、3 次查询后，存在有效染色方案。</p>
+<p>例如，在处理完第 3 次查询后，顶点 1、2、3、4 可以分别染成白色、黑色、白色、黑色。不存在染成黑色顶点数更少的方案，因此输出 2。</p>
+<p>在处理完第 4 次查询后，不存在有效染色方案。因此输出 $-1$。</p>
+<h2>样例输入 2</h2>
+<pre><code>
+10 10
+1 10
+6 7
+2 7
+4 9
+5 9
+6 10
+7 8
+2 5
+3 4
+8 10
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+1
+2
+2
+3
+3
+3
+3
+4
+4
+4
+</code></pre></section>
+<section class="task-panel " id="task-panel-G" data-task-panel="G"><h1>G - 最小异或路径</h1>
+<p>英文标题：<code>G - Minimum XOR Walk</code></p>
+<p>分值：<code>600 points</code></p>
+<h2>问题陈述</h2>
+<p>给定一个简单连通无向图，包含 $N$ 个顶点和 $M$ 条边。顶点编号为 $1$ 到 $N$，边编号为 $1$ 到 $M$；第 $i$ 条边是连接顶点 $U_i$ 和 $V_i$ 的无向边，权重为 $W_i$。</p>
+<p>定义连接两个顶点的路径的权重为该路径中所有边权重的异或和。如果同一条边被多次经过，则该边的权重会多次参与异或计算。</p>
+<p>给定一个非负整数 $K$。求满足条件的整数对 $(x, y)$（$1 \leq x &lt; y \leq N$）的数量，使得连接顶点 $x$ 和 $y$ 的路径的最小权重不超过 $K$。</p>
+<p>共有 $T$ 个测试用例，请分别解决每个测试用例。</p>
+<p>**什么是路径？**<br>在无向图 $G$ 中，对于顶点 $X$ 和 $Y$，交替排列的 $k$ 个顶点和 $k-1$ 条边的序列 $(v_1, e_1, v_2, \dots, v_{k-1}, e_{k-1}, v_k)$ 称为从顶点 $X$ 到 $Y$ 的路径，其中 $v_1 = X$，$v_k = Y$，且对于每个 $i = 1, 2, \dots, k-1$，$e_i$ 是连接 $v_i$ 和 $v_{i+1}$ 的边。</p>
+<p>**什么是异或？**<br>非负整数 $A$ 和 $B$ 的按位异或 $A \oplus B$ 定义如下：</p>
+<ul>
+<li>在 $A \oplus B$ 的二进制表示中，$2^k$（$k \geq 0$）位的数字为 $1$，当且仅当 $A$ 和 $B$ 的 $2^k$ 位数字中恰好有一个为 $1$，否则为 $0$。</li>
+</ul>
+<p>例如，$3 \oplus 5 = 6$（二进制：$011 \oplus 101 = 110$）。<br>一般情况下，$k$ 个非负整数 $p_1, p_2, p_3, \dots, p_k$ 的按位异或定义为 $(\dots ((p_1 \oplus p_2) \oplus p_3) \oplus \dots \oplus p_k)$，可以证明这与 $p_1, p_2, p_3, \dots, p_k$ 的顺序无关。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq T \leq 10^5$</li>
+<li>$2 \leq N \leq 2 \times 10^5$</li>
+<li>$N-1 \leq M \leq 2 \times 10^5$</li>
+<li>$0 \leq K &lt; 2^{30}$</li>
+<li>$1 \leq U_i &lt; V_i \leq N$</li>
+<li>$0 \leq W_i &lt; 2^{30}$</li>
+<li>给定的图是简单且连通的。</li>
+<li>所有输入值均为整数。</li>
+<li>单个输入中所有测试用例的 $N$ 之和不超过 $2 \times 10^5$。</li>
+<li>单个输入中所有测试用例的 $M$ 之和不超过 $2 \times 10^5$。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(T\)</div>
+<div class="math-format-line">\(case_1\)</div>
+<div class="math-format-line">\(case_2\)</div>
+<div class="math-format-line">\(...\)</div>
+<div class="math-format-line">\(case_T\)</div></div>
+<p>其中，$\mathrm{case}_i$ 表示第 $i$ 个测试用例的输入。每个测试用例的输入格式如下：</p>
+<div class="math-format"><div class="math-format-line">\(N\quad M\quad K\)</div>
+<div class="math-format-line">\(U_1\quad V_1\quad W_1\)</div>
+<div class="math-format-line">\(U_2\quad V_2\quad W_2\)</div>
+<div class="math-format-line">\(...\)</div>
+<div class="math-format-line">\(U_M\quad V_M\quad W_M\)</div></div>
+<h2>输出</h2>
+<p>输出 $T$ 行。第 $i$ 行应包含第 $i$ 个测试用例的答案。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+3
+4 4 2
+3 4 3
+1 3 4
+1 2 3
+2 3 2
+5 7 14032
+1 2 24681
+3 5 25665
+1 5 14154
+2 3 23215
+1 3 21259
+4 5 24874
+3 4 26495
+8 10 109312507
+6 8 793188457
+7 8 501937135
+1 2 954888411
+2 7 109497327
+1 6 791995625
+2 6 665857693
+1 3 101233808
+1 7 114788578
+4 6 953503358
+5 8 624700613
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+4
+9
+22
+</code></pre>
+<p>在第一个测试用例中，例如，依次访问顶点 $1, 3, 2, 1, 3$ 的路径权重为 $4 \oplus 2 \oplus 3 \oplus 4 = 1$。</p>
+<p>可以证明，每对不同顶点之间的最小路径权重如下：</p>
+<ul>
+<li>顶点 $1$ 和 $2$：最小 $3$</li>
+<li>顶点 $1$ 和 $3$：最小 $1$</li>
+<li>顶点 $1$ 和 $4$：最小 $2$</li>
+<li>顶点 $2$ 和 $3$：最小 $2$</li>
+<li>顶点 $2$ 和 $4$：最小 $1$</li>
+<li>顶点 $3$ 和 $4$：最小 $3$</li>
+</ul>
+<p>其中，有 $4$ 对的最小值不超过 $K(=2)$。因此，第一行输出 $4$。</p></section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

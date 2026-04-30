@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B | AtCoder Beginner Contest 453 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc453/translate">本场首页</a>
+      <h1>AtCoder Beginner Contest 453</h1>
+      <nav><a class="task-tab " href="/abc/abc453/translate/A.html"><span>A</span><strong>A - 去除前导 o</strong></a>
+<a class="task-tab active" href="/abc/abc453/translate/B.html"><span>B</span><strong>B - 传感器数据记录</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/C.html"><span>C</span><strong>C - 偷瞄次数</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/D.html"><span>D</span><strong>D - 直进</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/E.html"><span>E</span><strong>E - 队伍划分</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/F.html"><span>F</span><strong>F - 避免分割</strong></a>
+<a class="task-tab " href="/abc/abc453/translate/G.html"><span>G</span><strong>G - 复制查询</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>B - 传感器数据记录</h1>
+<p>英文标题：<code>B - Sensor Data Logging</code></p>
+<p>分值：200 points</p>
+<h2>问题陈述</h2>
+<p>在某次测量中，传感器在时刻 $0,1,\dots,T$ 的读数按照以下规则被记录。</p>
+<ul>
+<li>在时刻 $0$，读数会被保存。</li>
+<li>在时刻 $1,2,\dots,T$，当且仅当当前读数与最近一次保存的读数之差的绝对值至少为 $X$ 时，该读数才会被保存。</li>
+</ul>
+<p>传感器在时刻 $i=0,1,\dots,T$ 的读数为 $A_i$。</p>
+<p>请按时间升序输出被保存的读数对应的时刻及其值。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \le T \le 100$</li>
+<li>$1 \le X \le 100$</li>
+<li>$0 \le A_i \le 100$</li>
+<li>所有输入值均为整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(T\quad X\)</div>
+<div class="math-format-line">\(A_0\quad A_1\quad \dots\quad A_T\)</div></div>
+<h2>输出</h2>
+<p>如果保存了 $k$ 个读数，且按时间升序第 $i$ 个被保存的读数是在时刻 $t_i$，值为 $a_i$，请按以下格式输出：</p>
+<div class="math-format"><div class="math-format-line">\(t_1\quad a_1\)</div>
+<div class="math-format-line">\(t_2\quad a_2\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(t_k\quad a_k\)</div></div>
+<h2>样例输入 1</h2>
+<pre><code>
+6 10
+30 35 40 21 30 12 31
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+0 30
+2 40
+3 21
+6 31
+</code></pre>
+<p>测量过程如下。</p>
+<ul>
+<li>时刻 $0$ 的读数是 $30$。保存它。</li>
+<li>时刻 $1$ 的读数是 $35$。最近一次保存的读数是 $30$，差的绝对值小于 $10$，因此不保存。</li>
+<li>时刻 $2$ 的读数是 $40$。最近一次保存的读数是 $30$，差的绝对值至少为 $10$，因此保存。</li>
+<li>时刻 $3$ 的读数是 $21$。最近一次保存的读数是 $40$，差的绝对值至少为 $10$，因此保存。</li>
+<li>时刻 $4$ 的读数是 $30$。最近一次保存的读数是 $21$，差的绝对值小于 $10$，因此不保存。</li>
+<li>时刻 $5$ 的读数是 $12$。最近一次保存的读数是 $21$，差的绝对值小于 $10$，因此不保存。</li>
+<li>时刻 $6$ 的读数是 $31$。最近一次保存的读数是 $21$，差的绝对值至少为 $10$，因此保存。</li>
+</ul>
+    </article>
+  </main>
+</body>
+</html>

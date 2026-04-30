@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B | AtCoder Beginner Contest 451 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc451/translate">本场首页</a>
+      <h1>AtCoder Beginner Contest 451</h1>
+      <nav><a class="task-tab " href="/abc/abc451/translate/A.html"><span>A</span><strong>A - 非法字符串</strong></a>
+<a class="task-tab active" href="/abc/abc451/translate/B.html"><span>B</span><strong>B - 人员变动</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/C.html"><span>C</span><strong>C - 林下植被</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/D.html"><span>D</span><strong>D - 拼接2的幂次</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/E.html"><span>E</span><strong>E - 树距离</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/F.html"><span>F</span><strong>F - 构造二分图 3</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/G.html"><span>G</span><strong>G - 最小异或路径</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>B - 人员变动</h1>
+<p>英文标题：<code>B - Personnel Change</code></p>
+<p>分值：<code>200 points</code></p>
+<h2>问题陈述</h2>
+<p>高桥工作的公司有 $N$ 名员工，编号分别为 $1, 2, \dots, N$。公司有 $M$ 个部门，称为部门 $1, 2, \dots, M$。</p>
+<p>员工 $i$ 本学期属于部门 $A_i$，下学期将属于部门 $B_i$。</p>
+<p>对于每个部门 $1, 2, \dots, M$，计算下学期成员数减去本学期成员数的差值。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq N \leq 100$</li>
+<li>$1 \leq M \leq 100$</li>
+<li>$1 \leq A_i \leq M$</li>
+<li>$1 \leq B_i \leq M$</li>
+<li>所有输入值均为整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\quad M\)</div>
+<div class="math-format-line">\(A_1\quad B_1\)</div>
+<div class="math-format-line">\(A_2\quad B_2\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(A_N\quad B_N\)</div></div>
+<h2>输出</h2>
+<p>输出 $M$ 行。第 $j$ 行应包含部门 $j$ 的答案。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+5 4
+1 2
+2 1
+3 1
+2 2
+2 4
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+1
+-1
+-1
+1
+</code></pre>
+<ul>
+<li>部门 $1$：本学期有 $1$ 名员工（编号 $1$）属于该部门；下学期有 $2$ 名员工（编号 $2, 3$）属于该部门。</li>
+<li>部门 $2$：本学期有 $3$ 名员工（编号 $2, 4, 5$）属于该部门；下学期有 $2$ 名员工（编号 $1, 4$）属于该部门。</li>
+<li>部门 $3$：本学期有 $1$ 名员工（编号 $3$）属于该部门；下学期没有员工属于该部门。</li>
+<li>部门 $4$：本学期没有员工属于该部门；下学期有 $1$ 名员工（编号 $5$）属于该部门。</li>
+</ul>
+<h2>样例输入 2</h2>
+<pre><code>
+10 5
+3 2
+3 4
+1 2
+2 2
+4 4
+3 1
+3 4
+4 2
+3 3
+3 2
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+0
+4
+-5
+1
+0
+</code></pre>
+    </article>
+  </main>
+</body>
+</html>

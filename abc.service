@@ -1,0 +1,16 @@
+[Unit]
+Description=AtCoder ABC Weekly Tracker
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/oi/abc
+Environment="PATH=/home/ubuntu/oi/abc/.venv/bin"
+ExecStart=/home/ubuntu/oi/abc/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:5006 app:app
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

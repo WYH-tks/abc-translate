@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AtCoder Beginner Contest 452 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <style>.task-panel{display:none}.task-panel.active{display:block}</style>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script>
+    (() => {
+    const bindTranslateReader = () => {
+      const tabs = Array.from(document.querySelectorAll('[data-task]'));
+      const panels = Array.from(document.querySelectorAll('[data-task-panel]'));
+      const current = document.querySelector('[data-current-task]');
+      function showTask(label) {
+        tabs.forEach(tab => {
+          const isActive = tab.dataset.task === label;
+          tab.classList.toggle('active', isActive);
+          tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        panels.forEach(panel => panel.classList.toggle('active', panel.dataset.taskPanel === label));
+        if (current) current.textContent = label;
+        if (window.MathJax?.typesetPromise) {
+          window.MathJax.typesetPromise();
+        }
+      }
+      tabs.forEach(tab => tab.addEventListener('click', () => showTask(tab.dataset.task)));
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindTranslateReader);
+    } else {
+      bindTranslateReader();
+    }
+    })();
+  </script>
+</head>
+<body>
+  <main class="reader-shell">
+    <header class="reader-head">
+      <div>
+        <a class="back-link" href="/abc/translate/">最新翻译</a>
+        <p class="reader-kicker">ABC 452 题面翻译</p>
+        <h1>AtCoder Beginner Contest 452</h1>
+      </div>
+      <div class="current-pill">当前题目 <strong data-current-task>A</strong></div>
+    </header>
+    <div class="reader-grid">
+      <aside class="task-rail">
+        <nav aria-label="题目切换"><button class="task-switch active" type="button" data-task="A" aria-controls="task-panel-A" aria-selected="true"><span class="switch-letter">A</span><span class="switch-title">A - 五节句</span></button>
+<button class="task-switch " type="button" data-task="B" aria-controls="task-panel-B" aria-selected="false"><span class="switch-letter">B</span><span class="switch-title">B - 绘制边框</span></button>
+<button class="task-switch " type="button" data-task="C" aria-controls="task-panel-C" aria-selected="false"><span class="switch-letter">C</span><span class="switch-title">C - 鱼骨</span></button>
+<button class="task-switch " type="button" data-task="D" aria-controls="task-panel-D" aria-selected="false"><span class="switch-letter">D</span><span class="switch-title">D - 非子序列子串</span></button>
+<button class="task-switch " type="button" data-task="E" aria-controls="task-panel-E" aria-selected="false"><span class="switch-letter">E</span><span class="switch-title">E - 你会喜欢 Sigma 问题</span></button>
+<button class="task-switch " type="button" data-task="F" aria-controls="task-panel-F" aria-selected="false"><span class="switch-letter">F</span><span class="switch-title">F - 区间逆序对计数</span></button>
+<button class="task-switch " type="button" data-task="G" aria-controls="task-panel-G" aria-selected="false"><span class="switch-letter">G</span><span class="switch-title">G - 221 子串</span></button></nav>
+      </aside>
+      <article class="reader-card">
+        <section class="task-panel active" id="task-panel-A" data-task-panel="A"><h1>A - 五节句</h1>
+<p>英文标题：<code>A - Gothec</code></p>
+<p>分值：100 points</p>
+<h2>问题陈述</h2>
+<p>以下五个日子被称为五节句（gosekku）。</p>
+<ul>
+<li>一月 $\color{red}{\mathbf{7}}$ 日</li>
+<li>三月 3 日</li>
+<li>五月 5 日</li>
+<li>七月 7 日</li>
+<li>九月 9 日</li>
+</ul>
+<p>如果月份 $M$、日期 $D$ 是五节句之一，输出 <code>Yes</code>；否则，输出 <code>No</code>。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$M$ 和 $D$ 是整数。</li>
+<li>月份 $M$、日期 $D$ 是公历闰年中的一个有效日期。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<pre><code>
+M D
+</code></pre>
+<h2>输出</h2>
+<p>如果月份 $M$、日期 $D$ 是五节句之一，输出 <code>Yes</code>；否则，输出 <code>No</code>。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+3 3
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+Yes
+</code></pre>
+<p>三月 3 日是五节句之一，因此输出 <code>Yes</code>。</p>
+<h2>样例输入 2</h2>
+<pre><code>
+1 1
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+No
+</code></pre>
+<p>一月 1 日不是五节句之一，因此输出 <code>No</code>。</p>
+<h2>样例输入 3</h2>
+<pre><code>
+4 4
+</code></pre>
+<h2>样例输出 3</h2>
+<pre><code>
+No
+</code></pre>
+<h2>样例输入 4</h2>
+<pre><code>
+11 7
+</code></pre>
+<h2>样例输出 4</h2>
+<pre><code>
+No
+</code></pre></section>
+<section class="task-panel " id="task-panel-B" data-task-panel="B"><h1>B - 绘制边框</h1>
+<p>英文标题：<code>B - Draw Frame</code></p>
+<p>分值：200 points</p>
+<h2>问题陈述</h2>
+<p>有一个 $H$ 行 $W$ 列的网格。<br>高桥将把这个网格的每个单元格涂成黑色或白色。</p>
+<p>他将网格边界上的所有单元格涂成黑色，其他所有单元格涂成白色。<br>输出他涂色后的网格。</p>
+<p>更正式地描述：</p>
+<p>有一个 $H\times W$ 的网格。</p>
+<p>我们将从上数第 $i$ 行（$1\le i\le H$）、从左数第 $j$ 列（$1\le j\le W$）的单元格称为单元格 $(i,j)$。</p>
+<p>当且仅当 $|i-k|+|j-l|=1$ 时，单元格 $(i,j)\ (1\le i\le H,1\le j\le W)$ 和单元格 $(k,l)\ (1\le k\le H,1\le l\le W)$ 被称为边相邻。</p>
+<p>当且仅当与单元格 $(i,j)$ 边相邻的单元格数量不超过 $3$ 时，单元格 $(i,j)$ 被称为在边界上。</p>
+<p>找出满足以下条件的 $H$ 个字符串 $S _ 1,S _ 2,\ldots,S _ H$。</p>
+<ul>
+<li>$S _ i$ 是一个长度为 $W$ 的字符串，并且如果单元格 $(i,j)$ 在边界上，则 $S _ i$ 的第 $j$ 个字符是 <code>#</code>，否则是 <code>.</code>。</li>
+</ul>
+<h2>约束条件</h2>
+<ul>
+<li>$3\le H\le10$</li>
+<li>$3\le W\le10$</li>
+<li>所有输入值都是整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<pre><code>
+H W
+</code></pre>
+<h2>输出</h2>
+<p>输出 $H$ 行，每行是一个长度为 $W$ 的字符串。<br>第 $i$ 行（$1\le i\le H$）的第 $j$ 个字符（$1\le j\le W$）应该是 <code>#</code>，如果单元格 $(i,j)$ 被涂成黑色；如果是白色，则是 <code>.</code>。</p>
+<h2>样例 1</h2>
+<h3>样例输入 1</h3>
+<pre><code>
+4 5
+</code></pre>
+<h3>样例输出 1</h3>
+<pre><code>
+#####
+#...#
+#...#
+#####
+</code></pre>
+<p>例如，单元格 $(1,1)$ 在边界上。<br>这是因为与单元格 $(1,1)$ 边相邻的单元格只有两个：单元格 $(1,2)$ 和 $(2,1)$。<br>因此，单元格 $(1,1)$ 被涂成黑色，所以第一行的第一个字符应该是 <code>#</code>。</p>
+<p>相反，例如，单元格 $(3,4)$ 不在边界上。<br>这是因为与单元格 $(3,4)$ 边相邻的单元格有四个：单元格 $(2,4)$、$(3,3)$、$(3,5)$ 和 $(4,4)$。<br>因此，单元格 $(3,4)$ 被涂成白色，所以第三行的第四个字符应该是 <code>.</code>。</p>
+<h2>样例 2</h2>
+<h3>样例输入 2</h3>
+<pre><code>
+5 6
+</code></pre>
+<h3>样例输出 2</h3>
+<pre><code>
+######
+#....#
+#....#
+#....#
+######
+</code></pre></section>
+<section class="task-panel " id="task-panel-C" data-task-panel="C"><h1>C - 鱼骨</h1>
+<p>英文标题：<code>C - Fishbones</code></p>
+<p>分值：300 分</p>
+<h2>问题陈述</h2>
+<p>艺术家 Takasago 制作了一个鱼骨形状的物体。</p>
+<p>该物体由 $N$ 根肋骨和一根脊柱组成。<br>肋骨编号为 $1$ 到 $N$。</p>
+<p>他想在 $N+1$ 根骨头上各写一个字符串，满足以下所有条件。</p>
+<ul>
+<li>写在脊柱上的字符串长度为 $N$。</li>
+</ul>
+<ul>
+<li>对于每根肋骨 $i = 1, \dots, N$，满足以下条件。</li>
+</ul>
+<ul>
+<li>写在肋骨 $i$ 上的字符串长度为 $A_i$。</li>
+</ul>
+<ul>
+<li>写在肋骨 $i$ 上的字符串的第 $B_i$ 个字符等于写在脊柱上的字符串的第 $i$ 个字符。</li>
+</ul>
+<ul>
+<li>写在 $N+1$ 根骨头上的每个字符串都是 $S_1, \cdots, S_M$ 中的一个（允许重复）。</li>
+</ul>
+<p>$S_1, \cdots, S_M$ 是由小写英文字母组成的字符串，且它们互不相同。</p>
+<p>对于每个 $j = 1, \cdots, M$，回答以下问题。</p>
+<ul>
+<li>在满足条件的字符串书写方式中，是否存在一种方式使得写在脊柱上的字符串是 $S_j$？</li>
+</ul>
+<h2>约束条件</h2>
+<ul>
+<li>$N$ 是整数。</li>
+<li>$1 \leq N \leq 10$</li>
+<li>$A_i$ 和 $B_i$ 是整数。$(1 \leq i \leq N)$</li>
+<li>$1 \leq B_i \leq A_i \leq 10$ $(1 \leq i \leq N)$</li>
+<li>$M$ 是整数。</li>
+<li>$1 \leq M \leq 200\,000$</li>
+<li>$S_j$ 是由小写英文字母组成的字符串。$(1 \leq j \leq M)$</li>
+<li>$1 \leq |S_j| \leq 10$ $(1 \leq j \leq M)$</li>
+<li>$S_1, \cdots, S_M$ 互不相同。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\)</div>
+<div class="math-format-line">\(A_1\quad B_1\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(A_N\quad B_N\)</div>
+<div class="math-format-line">\(M\)</div>
+<div class="math-format-line">\(S_1\)</div>
+<div class="math-format-line">\(\vdots\)</div>
+<div class="math-format-line">\(S_M\)</div></div>
+<h2>输出</h2>
+<p>输出 $M$ 行。</p>
+<p>第 $j$ 行 $(1 \leq j \leq M)$ 应包含 <code>Yes</code>，如果存在一种满足条件的字符串书写方式，且写在脊柱上的字符串是 $S_j$；否则输出 <code>No</code>。</p>
+<h2>样例 1</h2>
+<h3>样例输入 1</h3>
+<pre><code>
+5
+5 3
+5 2
+4 1
+5 1
+3 2
+8
+retro
+chris
+itchy
+tuna
+crab
+rock
+cod
+ash
+</code></pre>
+<h3>样例输出 1</h3>
+<pre><code>
+Yes
+Yes
+No
+No
+No
+No
+No
+No
+</code></pre>
+<p>通过在肋骨 1, 2, 3, 4, 5 上分别写上 <code>chris</code>, <code>retro</code>, <code>tuna</code>, <code>retro</code>, <code>cod</code>，可以满足条件，并在脊柱上写上 <code>retro</code>。</p>
+<ul>
+<li><code>retro</code> 的长度是 5。</li>
+</ul>
+<ul>
+<li>对于每根肋骨，满足以下条件。</li>
+</ul>
+<ul>
+<li>写在肋骨 1 上的字符串是 <code>chris</code>，长度为 5。它的第三个字符是 <code>r</code>，等于 <code>retro</code> 的第一个字符。</li>
+</ul>
+<ul>
+<li>写在肋骨 2 上的字符串是 <code>retro</code>，长度为 5。它的第二个字符是 <code>e</code>，等于 <code>retro</code> 的第二个字符。</li>
+</ul>
+<ul>
+<li>写在肋骨 3 上的字符串是 <code>tuna</code>，长度为 4。它的第一个字符是 <code>t</code>，等于 <code>retro</code> 的第三个字符。</li>
+</ul>
+<ul>
+<li>写在肋骨 4 上的字符串是 <code>retro</code>，长度为 5。它的第一个字符是 <code>r</code>，等于 <code>retro</code> 的第四个字符。</li>
+</ul>
+<ul>
+<li>写在肋骨 5 上的字符串是 <code>cod</code>，长度为 3。它的第二个字符是 <code>o</code>，等于 <code>retro</code> 的第五个字符。</li>
+</ul>
+<p>通过在肋骨 1, 2, 3, 4, 5 上分别写上 <code>itchy</code>, <code>chris</code>, <code>rock</code>, <code>itchy</code>, <code>ash</code>，可以满足条件，并在脊柱上写上 <code>chris</code>。</p>
+<h2>样例 2</h2>
+<h3>样例输入 2</h3>
+<pre><code>
+5
+5 1
+5 2
+5 3
+5 4
+5 5
+8
+retro
+chris
+itchy
+tuna
+crab
+rock
+cod
+ash
+</code></pre>
+<h3>样例输出 2</h3>
+<pre><code>
+Yes
+Yes
+Yes
+No
+No
+No
+No
+No
+</code></pre></section>
+<section class="task-panel " id="task-panel-D" data-task-panel="D"><h1>D - 非子序列子串</h1>
+<p>英文标题：<code>D - No-Subsequence Substring</code></p>
+<p>分值：<code>400</code></p>
+<h2>问题陈述</h2>
+<p>给定由小写英文字母组成的字符串 $S$ 和 $T$。</p>
+<p>在 $S$ 的所有非空子串 $s$ 中，统计那些**不**包含 $T$ 作为其（不一定连续的）子序列的子串数量。</p>
+<p>这里，即使两个子串作为字符串是相等的，只要它们在 $S$ 中的选取位置不同，就被视为不同的子串。</p>
+<p>什么是子串？<br>字符串 $X$ 的一个子串是指从 $X$ 的开头删除零个或多个字符，并从 $X$ 的末尾删除零个或多个字符后得到的字符串。</p>
+<p>什么是子序列？<br>字符串 $X$ 的一个子序列是指从 $X$ 中删除零个或多个元素，并将剩余元素按原始顺序排列后得到的字符串。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$S$ 是一个由小写英文字母组成的字符串。</li>
+<li>$1 \le |S| \le 2 \times 10^5$，其中 $|S|$ 是 $S$ 的长度。</li>
+<li>$T$ 是一个由小写英文字母组成的字符串。</li>
+<li>$1 \le |T| \le 50$，其中 $|T|$ 是 $T$ 的长度。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<pre><code>
+S
+T
+</code></pre>
+<h2>输出</h2>
+<p>输出答案。</p>
+<h2>样例 1</h2>
+<p>**样例输入 1**</p>
+<pre><code>
+abrakadabra
+aba
+</code></pre>
+<p>**样例输出 1**</p>
+<pre><code>
+51
+</code></pre>
+<p>例如，由 $S$ 的第 1 到第 3 个字符组成的子串 <code>abr</code> 不包含 $T$ 作为子序列。<br>包括这个子串在内，共有 51 个满足条件的子串，例如 <code>k</code>（仅 $S$ 的第 5 个字符）和 <code>akada</code>（$S$ 的第 4 到第 8 个字符）。</p>
+<p>注意，字符串 <code>abr</code> 既可以作为 $S$ 的第 1 到第 3 个字符的子串获得，也可以作为第 8 到第 10 个字符的子串获得，但由于它们取自不同的位置，因此被分别计数。</p>
+<h2>样例 2</h2>
+<p>**样例输入 2**</p>
+<pre><code>
+aaaaa
+a
+</code></pre>
+<p>**样例输出 2**</p>
+<pre><code>
+0
+</code></pre>
+<p>$S$ 的所有非空子串都包含 $T$ 作为子序列。</p>
+<p>因此，没有满足条件的子串，所以输出 0。</p>
+<h2>样例 3</h2>
+<p>**样例输入 3**</p>
+<pre><code>
+rdddrdtdcdrrdcredctdordoeecrotet
+dcre
+</code></pre>
+<p>**样例输出 3**</p>
+<pre><code>
+263
+</code></pre></section>
+<section class="task-panel " id="task-panel-E" data-task-panel="E"><h1>E - 你会喜欢 Sigma 问题</h1>
+<p>英文标题：<code>E - You WILL Like Sigma Problem</code></p>
+<p>分值：<code>450 points</code></p>
+<h2>问题陈述</h2>
+<p>你今天的幸运希腊字母是 sigma。解决这个使用了两次 sigma 的问题，好运一定会降临。</p>
+<p>给定一个长度为 $N$ 的正整数序列 $A = (A_1, \cdots, A_N)$ 和一个长度为 $M$ 的正整数序列 $B = (B_1, \cdots, B_M)$。</p>
+<p>求 $\displaystyle \sum_{i=1}^{N} \sum_{j=1}^{M} A_i \cdot B_j \cdot (i \bmod j)$ 的值，并对 $998244353$ 取模。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq N,M \leq 5 \times 10^5$</li>
+<li>$1 \leq A_i, B_j \leq 5 \times 10^5$</li>
+<li>所有输入值都是整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\quad M\)</div>
+<div class="math-format-line">\(A_1\quad A_2\quad \cdots\quad A_N\)</div>
+<div class="math-format-line">\(B_1\quad B_2\quad \cdots\quad B_M\)</div></div>
+<h2>输出</h2>
+<p>在一行输出答案。</p>
+<h2>样例 1</h2>
+<p>样例输入 1</p>
+<pre><code>
+6 4
+1 6 9 2 3 1
+1 10 3 7
+</code></pre>
+<p>样例输出 1</p>
+<pre><code>
+508
+</code></pre>
+<p>以下 24 个值的和为 508。</p>
+<ul>
+<li>$A_1 \cdot B_1 \cdot (1 \bmod 1) = 1 \cdot 1 \cdot 0 = 0$</li>
+<li>$A_1 \cdot B_2 \cdot (1 \bmod 2) = 1 \cdot 10 \cdot 1 = 10$</li>
+<li>$A_1 \cdot B_3 \cdot (1 \bmod 3) = 1 \cdot 3 \cdot 1 = 3$</li>
+<li>$A_1 \cdot B_4 \cdot (1 \bmod 4) = 1 \cdot 7 \cdot 1 = 7$</li>
+<li>$A_2 \cdot B_1 \cdot (2 \bmod 1) = 6 \cdot 1 \cdot 0 = 0$</li>
+<li>$A_2 \cdot B_2 \cdot (2 \bmod 2) = 6 \cdot 10 \cdot 0 = 0$</li>
+<li>$A_2 \cdot B_3 \cdot (2 \bmod 3) = 6 \cdot 3 \cdot 2 = 36$</li>
+<li>$A_2 \cdot B_4 \cdot (2 \bmod 4) = 6 \cdot 7 \cdot 2 = 84$</li>
+<li>$A_3 \cdot B_1 \cdot (3 \bmod 1) = 9 \cdot 1 \cdot 0 = 0$</li>
+<li>$A_3 \cdot B_2 \cdot (3 \bmod 2) = 9 \cdot 10 \cdot 1 = 90$</li>
+<li>$A_3 \cdot B_3 \cdot (3 \bmod 3) = 9 \cdot 3 \cdot 0 = 0$</li>
+<li>$A_3 \cdot B_4 \cdot (3 \bmod 4) = 9 \cdot 7 \cdot 3 = 189$</li>
+<li>$A_4 \cdot B_1 \cdot (4 \bmod 1) = 2 \cdot 1 \cdot 0 = 0$</li>
+<li>$A_4 \cdot B_2 \cdot (4 \bmod 2) = 2 \cdot 10 \cdot 0 = 0$</li>
+<li>$A_4 \cdot B_3 \cdot (4 \bmod 3) = 2 \cdot 3 \cdot 1 = 6$</li>
+<li>$A_4 \cdot B_4 \cdot (4 \bmod 4) = 2 \cdot 7 \cdot 0 = 0$</li>
+<li>$A_5 \cdot B_1 \cdot (5 \bmod 1) = 3 \cdot 1 \cdot 0 = 0$</li>
+<li>$A_5 \cdot B_2 \cdot (5 \bmod 2) = 3 \cdot 10 \cdot 1 = 30$</li>
+<li>$A_5 \cdot B_3 \cdot (5 \bmod 3) = 3 \cdot 3 \cdot 2 = 18$</li>
+<li>$A_5 \cdot B_4 \cdot (5 \bmod 4) = 3 \cdot 7 \cdot 1 = 21$</li>
+<li>$A_6 \cdot B_1 \cdot (6 \bmod 1) = 1 \cdot 1 \cdot 0 = 0$</li>
+<li>$A_6 \cdot B_2 \cdot (6 \bmod 2) = 1 \cdot 10 \cdot 0 = 0$</li>
+<li>$A_6 \cdot B_3 \cdot (6 \bmod 3) = 1 \cdot 3 \cdot 0 = 0$</li>
+<li>$A_6 \cdot B_4 \cdot (6 \bmod 4) = 1 \cdot 7 \cdot 2 = 14$</li>
+</ul>
+<h2>样例 2</h2>
+<p>样例输入 2</p>
+<pre><code>
+20 20
+36625 195265 98908 111868 111868 47382 147644 472464 472464 416653 111868 195265 327972 327972 262769 75439 381156 451275 36625 195265
+327972 111868 416653 177330 340019 262769 47382 262769 47382 340019 47382 262769 327972 327972 359676 381156 327972 36625 451275 381156
+</code></pre>
+<p>样例输出 2</p>
+<pre><code>
+58141644
+</code></pre></section>
+<section class="task-panel " id="task-panel-F" data-task-panel="F"><h1>F - 区间逆序对计数</h1>
+<p>英文标题：<code>F - Interval Inversion Count</code></p>
+<p>分值：500 points</p>
+<h2>问题陈述</h2>
+<p>给定一个正整数 $N$ 和一个 $(1,2,\ldots,N)$ 的排列 $P=(P _ 1,P _ 2,\ldots,P _ N)$。</p>
+<p>给定一个整数 $K$。<br>求满足以下两个条件的整数对 $(l,r)$ 的数量。</p>
+<ul>
+<li>$1\le l\le r\le N$</li>
+</ul>
+<ul>
+<li>序列 $(P _ l,P _ {l+1},\ldots,P _ r)$ 的逆序数等于 $K$。</li>
+</ul>
+<h2>约束条件</h2>
+<ul>
+<li>$1\le N\le5\times10 ^ 5$</li>
+<li>$0\le K\le\dfrac{N(N-1)}2$</li>
+<li>$1\le P _ i\le N\ (1\le i\le N)$</li>
+<li>$P _ i\ne P _ j\ (1\le i\lt j\le N)$</li>
+<li>所有输入值都是整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\quad K\)</div>
+<div class="math-format-line">\(P_1\quad P_2\quad \ldots\quad P_N\)</div></div>
+<h2>输出</h2>
+<p>输出满足条件的整数对 $(l,r)$ 的数量。</p>
+<h2>样例 1</h2>
+<pre><code>
+7 3
+6 3 2 1 7 5 4
+</code></pre>
+<pre><code>
+5
+</code></pre>
+<p>例如，序列 $(P _ 1,P _ 2,P _ 3)=(6,3,2)$ 的逆序数是 $3$，所以 $(l,r)=(1,3)$ 满足条件。<br>其他满足条件的对是 $(l,r)=(2,4),(2,5),(4,7),(5,7)$，因此输出 $5$。</p>
+<h2>样例 2</h2>
+<pre><code>
+4 1
+1 2 3 4
+</code></pre>
+<pre><code>
+0
+</code></pre>
+<p>$P$ 的每个连续子序列的逆序数都是 $0$，所以没有满足条件的对 $(l,r)$。<br>因此输出 $0$。</p>
+<h2>样例 3</h2>
+<pre><code>
+25 18
+14 19 24 8 12 11 6 5 3 13 22 15 17 2 9 4 7 18 10 25 23 16 1 20 21
+</code></pre>
+<pre><code>
+3
+</code></pre></section>
+<section class="task-panel " id="task-panel-G" data-task-panel="G"><h1>G - 221 子串</h1>
+<p>英文标题：<code>G - 221 Substring</code></p>
+<p>分值：600 points</p>
+<h2>问题陈述</h2>
+<p>对于一个由正整数构成的序列 $X = (X_1, \dots, X_n)$，如果在其游程编码中，每一个 <code>(长度, 值)</code> 对都满足长度等于值，那么我们称 $X$ 为一个 **221 序列**。更正式地说，满足以下条件的序列被称为 221 序列：</p>
+<ul>
+<li>对于任意满足 $1 \leq l \leq r \leq n$ 的整数对 $(l, r)$，如果以下三个条件全部成立，那么 $(r-l+1) = X_l$。</li>
+</ul>
+<p>    1. $l = 1$ 或 $(l \geq 2$ 且 $X_{l-1} \neq X_l)$<br>    2. $r = n$ 或 $(r \leq n-1$ 且 $X_{r+1} \neq X_r)$<br>    3. $X_l = X_{l+1} = \dots = X_r$</p>
+<p>例如，$(2,2,3,3,3,1,2,2)$ 是一个 221 序列，但 $(1,1)$ 和 $(4,4,1,4,4)$ 不是 221 序列。</p>
+<p>给定一个长度为 $N$ 的正整数序列 $A = (A_1, \dots, A_N)$。找出在 $A$ 中作为非空连续子序列出现的、互不相同的 221 序列的数量。</p>
+<p>即使两个子序列是从不同位置提取的，只要它们作为序列是相等的，就只算作一个。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$1 \leq N \leq 500\,000$</li>
+<li>$1 \leq A_i \leq 9$</li>
+<li>所有输入值都是整数。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<div class="math-format"><div class="math-format-line">\(N\)</div>
+<div class="math-format-line">\(A_1\quad A_2\quad \cdots\quad A_N\)</div></div>
+<h2>输出</h2>
+<p>在一行中输出答案。</p>
+<h2>样例 1</h2>
+<p>输入：</p>
+<pre><code>
+23
+2 2 3 3 3 1 1 1 3 3 3 1 2 2 2 1 9 1 4 4 4 4 4
+</code></pre>
+<p>输出：</p>
+<pre><code>
+14
+</code></pre>
+<p>在 $A$ 中作为非空连续子序列出现的 221 序列有以下 14 个：</p>
+<ul>
+<li>(1)</li>
+<li>(1,2,2)</li>
+<li>(1,3,3,3)</li>
+<li>(1,3,3,3,1)</li>
+<li>(1,3,3,3,1,2,2)</li>
+<li>(1,4,4,4,4)</li>
+<li>(2,2)</li>
+<li>(2,2,1)</li>
+<li>(2,2,3,3,3)</li>
+<li>(2,2,3,3,3,1)</li>
+<li>(3,3,3)</li>
+<li>(3,3,3,1)</li>
+<li>(3,3,3,1,2,2)</li>
+<li>(4,4,4,4)</li>
+</ul>
+<h2>样例 2</h2>
+<p>输入：</p>
+<pre><code>
+2
+6 7
+</code></pre>
+<p>输出：</p>
+<pre><code>
+0
+</code></pre>
+<p>在 $A$ 中没有作为非空连续子序列出现的 221 序列。</p></section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

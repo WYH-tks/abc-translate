@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D | AtCoder Beginner Contest 451 题面翻译</title>
+  <link rel="stylesheet" href="/abc/translate/styles.css?v=20260421-math-format">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="translate-layout">
+    <aside class="task-sidebar">
+      <a class="back-link" href="/abc/translate/">最新翻译</a>
+      <a class="back-link" href="/abc/abc451/translate">本场首页</a>
+      <h1>AtCoder Beginner Contest 451</h1>
+      <nav><a class="task-tab " href="/abc/abc451/translate/A.html"><span>A</span><strong>A - 非法字符串</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/B.html"><span>B</span><strong>B - 人员变动</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/C.html"><span>C</span><strong>C - 林下植被</strong></a>
+<a class="task-tab active" href="/abc/abc451/translate/D.html"><span>D</span><strong>D - 拼接2的幂次</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/E.html"><span>E</span><strong>E - 树距离</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/F.html"><span>F</span><strong>F - 构造二分图 3</strong></a>
+<a class="task-tab " href="/abc/abc451/translate/G.html"><span>G</span><strong>G - 最小异或路径</strong></a></nav>
+    </aside>
+    <article class="article">
+      <h1>D - 拼接2的幂次</h1>
+<p>英文标题：<code>D - Concat Power of 2</code></p>
+<p>分值：<code>400 分</code></p>
+<h2>问题陈述</h2>
+<p>我们称一个正整数为**好整数**，如果它满足以下条件：</p>
+<ul>
+<li>条件：可以通过选择一个或多个2的幂次（$1, 2, 4, 8, 16, \dots$）（允许重复和重新排序），将它们作为字符串拼接起来，并将结果解释为一个整数而得到。</li>
+</ul>
+<p>请找出第 $N$ 小的好整数。<br>题目保证第 $N$ 小的好整数不超过 $10^9$。</p>
+<h2>约束条件</h2>
+<ul>
+<li>$N$ 是一个正整数。</li>
+<li>第 $N$ 小的好整数不超过 $10^9$。</li>
+</ul>
+<h2>输入</h2>
+<p>输入从标准输入按以下格式给出：</p>
+<pre><code>
+N
+</code></pre>
+<h2>输出</h2>
+<p>输出答案。</p>
+<h2>样例输入 1</h2>
+<pre><code>
+10
+</code></pre>
+<h2>样例输出 1</h2>
+<pre><code>
+21
+</code></pre>
+<p>将好整数按升序列出得到：$1, 2, 4, 8, 11, 12, 14, 16, 18, 21, \dots$。</p>
+<h2>样例输入 2</h2>
+<pre><code>
+69
+</code></pre>
+<h2>样例输出 2</h2>
+<pre><code>
+328
+</code></pre>
+<h2>样例输入 3</h2>
+<pre><code>
+1099898
+</code></pre>
+<h2>样例输出 3</h2>
+<pre><code>
+819264512
+</code></pre>
+    </article>
+  </main>
+</body>
+</html>
